@@ -5,7 +5,7 @@
  */
 
 // Paste the address of the published invitation page here (no # at the end).
-const SITE_URL = 'https://jedlwk.github.io/RSVP';
+const SITE_URL = 'https://jedlwk.github.io/kahming-jed';
 // RSVPs can be changed until this moment (Singapore time).
 const DEADLINE = new Date('2027-01-06T23:59:59+08:00');
 // Who gets an email when someone replies or changes a reply. Empty means the sheet owner.
@@ -44,7 +44,22 @@ function setup() {
   make(SUMMARY, ['Item', 'Count']);
 }
 
-/** Gives every guest row without a token a random one, and writes its link. */
+/** Makes a link code like weiling-marcus-k3x9: the names, then a random end so links can't be guessed. */
+function makeToken_(row, used) {
+  const slug = n => String(n || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+  const names = [row[1], row[3]].map(slug).filter(Boolean).join('-') || 'invite';
+  const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+  let t;
+  do {
+    let end = '';
+    for (let i = 0; i < 4; i++) end += chars[Math.floor(Math.random() * chars.length)];
+    t = names + '-' + end;
+  } while (used.has(t));
+  used.add(t);
+  return t;
+}
+
+/** Gives every guest row without a token a new one, and writes its link. */
 function makeLinks() {
   const sh = SpreadsheetApp.getActive().getSheetByName(GUESTS);
   const rows = sh.getDataRange().getValues();
@@ -53,8 +68,7 @@ function makeLinks() {
     if (!rows[i][1]) continue;
     let t = rows[i][0];
     if (!t) {
-      do { t = Utilities.getUuid().replace(/-/g, '').slice(0, 10); } while (used.has(t));
-      used.add(t);
+      t = makeToken_(rows[i], used);
       sh.getRange(i + 1, 1).setValue(t);
     }
     sh.getRange(i + 1, 7).setValue(SITE_URL + '/#' + t);
