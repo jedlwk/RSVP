@@ -5,7 +5,7 @@
  */
 
 // Paste the address of the published invitation page here (no # at the end).
-const SITE_URL = 'https://YOUR-SITE-HERE';
+const SITE_URL = 'https://jedlwk.github.io/RSVP';
 // RSVPs can be changed until this moment (Singapore time).
 const DEADLINE = new Date('2027-01-06T23:59:59+08:00');
 // Who gets an email when someone replies or changes a reply. Empty means the sheet owner.
