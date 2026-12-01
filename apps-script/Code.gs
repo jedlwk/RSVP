@@ -1,0 +1,239 @@
+/**
+ * RSVP backend for the wedding invitation.
+ * Lives in a Google Sheet (Extensions > Apps Script). Guest names stay in the sheet,
+ * so the public page only sees an invite after someone opens its link.
+ */
+
+// Paste the address of the published invitation page here (no # at the end).
+const SITE_URL = 'https://YOUR-SITE-HERE';
+// RSVPs can be changed until this moment (Singapore time).
+const DEADLINE = new Date('2027-01-06T23:59:59+08:00');
+// Who gets an email when someone replies or changes a reply. Empty means the sheet owner.
+const NOTIFY = '';
+
+const COURSES = ['starter', 'pasta', 'main', 'dessert'];
+const GUESTS = 'Guests';
+const RESPONSES = 'Responses';
+const HISTORY = 'History';
+const SUMMARY = 'Summary';
+const NOTES = 'Notes';
+
+/** Adds a menu to the sheet. */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Invites')
+    .addItem('Set up sheets', 'setup')
+    .addItem('Make links for new guests', 'makeLinks')
+    .addItem('Refresh summary', 'refreshSummary')
+    .addToUi();
+}
+
+/** Creates the four tabs with their headers. Safe to run again. */
+function setup() {
+  const ss = SpreadsheetApp.getActive();
+  const make = (name, headers) => {
+    const sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    if (sh.getLastRow() === 0) sh.appendRow(headers).setFrozenRows(1);
+    sh.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+    return sh;
+  };
+  make(GUESTS, ['Token', 'Guest 1', 'Gender 1 (F/M)', 'Guest 2', 'Gender 2 (F/M)', 'Solemnisation (Y/N)', 'Link']);
+  make(RESPONSES, ['Token', 'Guest', 'Attending', 'Starter', 'Pasta', 'Main', 'Dessert', 'Message', 'First reply', 'Last updated', 'Times changed', 'Email']);
+  make(HISTORY, ['When', 'Token', 'Invite', 'Change']);
+  make(NOTES, ['When', 'Token', 'From', 'Note', 'Photos']);
+  photoFolder_();
+  make(SUMMARY, ['Item', 'Count']);
+}
+
+/** Gives every guest row without a token a random one, and writes its link. */
+function makeLinks() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(GUESTS);
+  const rows = sh.getDataRange().getValues();
+  const used = new Set(rows.slice(1).map(r => String(r[0])).filter(Boolean));
+  for (let i = 1; i < rows.length; i++) {
+    if (!rows[i][1]) continue;
+    let t = rows[i][0];
+    if (!t) {
+      do { t = Utilities.getUuid().replace(/-/g, '').slice(0, 10); } while (used.has(t));
+      used.add(t);
+      sh.getRange(i + 1, 1).setValue(t);
+    }
+    sh.getRange(i + 1, 7).setValue(SITE_URL + '/#' + t);
+  }
+}
+
+function findInvite_(token) {
+  if (!token) return null;
+  const rows = SpreadsheetApp.getActive().getSheetByName(GUESTS).getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (String(r[0]) !== String(token)) continue;
+    const guests = [{ name: String(r[1]).trim(), gender: String(r[2]).trim().toUpperCase() === 'M' ? 'M' : 'F' }];
+    if (String(r[3]).trim()) guests.push({ name: String(r[3]).trim(), gender: String(r[4]).trim().toUpperCase() === 'M' ? 'M' : 'F' });
+    return { guests: guests, solem: /^y/i.test(String(r[5])) };
+  }
+  return null;
+}
+
+function readRsvp_(token, invite) {
+  const rows = SpreadsheetApp.getActive().getSheetByName(RESPONSES).getDataRange().getValues();
+  const mine = rows.slice(1).filter(r => String(r[0]) === String(token));
+  if (!mine.length) return null;
+  const people = invite.guests.map(g => {
+    const r = mine.find(x => x[1] === g.name);
+    if (!r) return {};
+    const p = { attending: r[2] === 'Yes' ? 'yes' : 'no' };
+    COURSES.forEach((c, j) => { if (r[3 + j]) p[c] = r[3 + j]; });
+    return p;
+  });
+  return { people: people, message: mine[0][7] || '', updated: mine[0][9], email: mine[0][11] || '' };
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Page load: returns the invite and any saved reply. */
+function doGet(e) {
+  const token = e.parameter.t;
+  const invite = findInvite_(token);
+  if (!invite) return json_({ ok: false, error: 'not_found' });
+  return json_({ ok: true, invite: invite, rsvp: readRsvp_(token, invite), locked: new Date() > DEADLINE });
+}
+
+/** All form posts land here. Notes and photos have their own handlers. */
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents);
+  if (body.action === 'photo') return savePhoto_(body);
+  if (body.action === 'note') return saveNote_(body);
+  return saveRsvp_(e);
+}
+
+/** Saves one guest photo into a Drive folder that only you can see. */
+function savePhoto_(body) {
+  const invite = findInvite_(body.t);
+  if (!invite) return json_({ ok: false, error: 'not_found' });
+  const data = String(body.data || '');
+  if (!/^image\/(jpeg|png|webp)$/.test(body.type) || data.length > 12e6) return json_({ ok: false, error: 'invalid' });
+  const who = invite.guests.map(g => g.name).join(' & ');
+  const stamp = Utilities.formatDate(new Date(), 'Asia/Singapore', 'yyyy-MM-dd HHmmss');
+  const ext = body.type === 'image/png' ? 'png' : body.type === 'image/webp' ? 'webp' : 'jpg';
+  const blob = Utilities.newBlob(Utilities.base64Decode(data), body.type, `${who} ${stamp} ${Math.floor(Math.random() * 1000)}.${ext}`);
+  photoFolder_().createFile(blob);
+  return json_({ ok: true });
+}
+
+function photoFolder_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('PHOTO_FOLDER_ID');
+  if (id) return DriveApp.getFolderById(id);
+  const folder = DriveApp.createFolder('kah ming & jed: photos from guests');
+  props.setProperty('PHOTO_FOLDER_ID', folder.getId());
+  return folder;
+}
+
+/** Saves a note to the Notes tab and emails it to you. */
+function saveNote_(body) {
+  const invite = findInvite_(body.t);
+  if (!invite) return json_({ ok: false, error: 'not_found' });
+  const note = String(body.note || '').slice(0, 2000);
+  const photos = Number(body.photos || 0);
+  if (!note && !photos) return json_({ ok: false, error: 'invalid' });
+  const who = invite.guests.map(g => g.name).join(' & ');
+  const ss = SpreadsheetApp.getActive();
+  const sh = ss.getSheetByName(NOTES) || ss.insertSheet(NOTES);
+  if (sh.getLastRow() === 0) sh.appendRow(['When', 'Token', 'From', 'Note', 'Photos']);
+  sh.appendRow([new Date(), body.t, who, note, photos]);
+  const text = (note ? '"' + note + '"\n\n' : '') + (photos ? photos + ' photo(s) added to ' + photoFolder_().getUrl() + '\n\n' : '') + 'Sheet: ' + ss.getUrl();
+  MailApp.sendEmail(NOTIFY || Session.getEffectiveUser().getEmail(), 'A note from ' + who, text);
+  return json_({ ok: true });
+}
+
+/** RSVP submit: saves the reply, logs what changed and sends an email. */
+function saveRsvp_(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const body = JSON.parse(e.postData.contents);
+    const token = body.t;
+    const invite = findInvite_(token);
+    if (!invite) return json_({ ok: false, error: 'not_found' });
+    if (new Date() > DEADLINE) return json_({ ok: false, error: 'closed' });
+
+    const people = (body.people || []).slice(0, invite.guests.length);
+    const message = String(body.message || '').slice(0, 600);
+    const email = String(body.email || '').trim().slice(0, 200);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json_({ ok: false, error: 'invalid' });
+    const valid = people.length === invite.guests.length && people.every(p => p.attending === 'yes' || p.attending === 'no');
+    if (!valid) return json_({ ok: false, error: 'invalid' });
+
+    const before = readRsvp_(token, invite);
+    const sh = SpreadsheetApp.getActive().getSheetByName(RESPONSES);
+    const rows = sh.getDataRange().getValues();
+    const now = new Date();
+    const changes = [];
+
+    invite.guests.forEach((g, i) => {
+      const p = people[i];
+      const yes = p.attending === 'yes';
+      const dishes = COURSES.map(c => (yes ? String(p[c] || '') : ''));
+      const row = [token, g.name, yes ? 'Yes' : 'No'].concat(dishes, [message]);
+      const at = rows.findIndex((r, k) => k > 0 && String(r[0]) === String(token) && r[1] === g.name);
+      if (at < 0) {
+        sh.appendRow(row.concat([now, now, 0, email]));
+        changes.push(g.name + ': ' + describe_(p));
+      } else {
+        const old = before && before.people[i];
+        const changed = describe_(old || {}) !== describe_(p);
+        sh.getRange(at + 1, 1, 1, 8).setValues([row]);
+        sh.getRange(at + 1, 10).setValue(now);
+        sh.getRange(at + 1, 12).setValue(email);
+        if (changed) {
+          sh.getRange(at + 1, 11).setValue(Number(rows[at][10] || 0) + 1);
+          changes.push(g.name + ': ' + describe_(old || {}) + '  >  ' + describe_(p));
+        }
+      }
+    });
+    if (before && before.message !== message) changes.push('Message: "' + message + '"');
+    if (before && (before.email || '') !== email) changes.push('Email: ' + (email || 'none'));
+
+    if (changes.length) {
+      const who = invite.guests.map(g => g.name).join(' & ');
+      SpreadsheetApp.getActive().getSheetByName(HISTORY).appendRow([now, token, who, changes.join('\n')]);
+      const subject = (before ? 'RSVP changed: ' : 'New RSVP: ') + who;
+      const text = changes.join('\n') + (email && !before ? '\nEmail: ' + email : '') + (message && !before ? '\n\nMessage: "' + message + '"' : '') + '\n\nSheet: ' + SpreadsheetApp.getActive().getUrl();
+      MailApp.sendEmail(NOTIFY || Session.getEffectiveUser().getEmail(), subject, text);
+    }
+    refreshSummary();
+    return json_({ ok: true, rsvp: readRsvp_(token, invite), locked: false });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function describe_(p) {
+  if (!p || !p.attending) return 'no reply';
+  if (p.attending === 'no') return "can't make it";
+  return 'coming (' + COURSES.map(c => p[c]).join(', ') + ')';
+}
+
+/** Counts replies and dishes for the restaurant. */
+function refreshSummary() {
+  const ss = SpreadsheetApp.getActive();
+  const guests = ss.getSheetByName(GUESTS).getDataRange().getValues().slice(1).filter(r => r[1]);
+  const invited = guests.reduce((n, r) => n + (String(r[3]).trim() ? 2 : 1), 0);
+  const resp = ss.getSheetByName(RESPONSES).getDataRange().getValues().slice(1);
+  const yes = resp.filter(r => r[2] === 'Yes');
+  const out = [
+    ['Invited', invited],
+    ['Replied', resp.length],
+    ['Coming', yes.length],
+    ["Can't make it", resp.length - yes.length],
+    ['Waiting on', invited - resp.length],
+    ['', ''],
+  ];
+  const menu = { starter: ['Burrata', 'Foie Gras'], pasta: ['Stracciatella', 'Wagyu Beef Cheek'], main: ['Cod Fish', 'Beef Striploin'], dessert: ['Tiramisu', 'Cheesecake'] };
+  COURSES.forEach((c, j) => menu[c].forEach(dish => out.push([dish, yes.filter(r => r[3 + j] === dish).length])));
+  const sh = ss.getSheetByName(SUMMARY);
+  sh.getRange(2, 1, Math.max(sh.getLastRow(), out.length + 1), 2).clearContent();
+  sh.getRange(2, 1, out.length, 2).setValues(out);
+}
