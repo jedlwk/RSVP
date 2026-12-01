@@ -15,6 +15,7 @@
 <link rel="preload" as="image" href="assets/meadow.webp" imagesrcset="assets/meadow-m.webp 1362w, assets/meadow.webp 2724w" imagesizes="100vw">
 <style>
 :root{
+  --t-small:18px; --t-body:21px; --t-lead:26px; --t-title:32px; --t-note:16px;
   --paper:#faf6ef; --paper-2:#f1eadf; --ink:#3e3335; --soft:#7b6e6f; --line:#e6dacb;
   --accent:#b0646f; --accent-soft:#f5e4e4; --gold:#b39058; --gold-soft:#e6d5b5;
   --serif:"Cormorant Garamond", Georgia, serif; --sans:"Jost", system-ui, sans-serif; --script:"Pinyon Script", cursive;
@@ -24,7 +25,7 @@ body[data-theme="mixed"]{ --accent:#a0707a; --accent-soft:#f2e6e6; }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--paper) url(assets/paper.webp) repeat;background-size:600px auto;color:var(--ink);font:21px/1.55 var(--serif);-webkit-font-smoothing:antialiased;overflow:hidden}
+body{background:var(--paper) url(assets/paper.webp) repeat;background-size:600px auto;color:var(--ink);font:var(--t-body)/1.55 var(--serif);-webkit-font-smoothing:antialiased;overflow:hidden}
 a{color:var(--accent)}
 button{font:inherit;color:inherit}
 img{display:block}
@@ -32,7 +33,7 @@ img{display:block}
 h2{font-weight:300;font-style:italic;font-size:54px;line-height:1.02;margin:10px 0 18px}
 p{margin:0 0 14px}
 .muted{color:var(--soft)}
-.note{font:400 16px/1.5 var(--sans);color:var(--soft)}
+.note{font:400 var(--t-note)/1.5 var(--sans);color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;
   padding:14px 24px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:rgba(255,255,255,.4);text-decoration:none;cursor:pointer;transition:.2s}
 .btn:hover{background:var(--accent-soft)}
@@ -85,7 +86,7 @@ p{margin:0 0 14px}
 .dateline b{font-weight:300;font-size:64px;line-height:1}
 .year{font:400 14px var(--sans);letter-spacing:.34em;color:var(--soft)}
 .where{font:400 13px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-top:14px}
-.dear{font-style:italic;font-size:25px;max-width:400px;margin:22px auto 0}
+.dear{font-style:italic;font-size:var(--t-lead);max-width:400px;margin:22px auto 0}
 .meadow{position:relative;width:100%;flex:none;margin-top:6px;z-index:1;pointer-events:none}
 .meadow img{width:calc(100% + 52px);margin:0 -26px;height:auto}
 .meadow img + img{display:none}
@@ -115,23 +116,23 @@ p{margin:0 0 14px}
 .timeline li{display:grid;grid-template-columns:96px 1fr;gap:24px;padding:14px 0;position:relative}
 .timeline li::after{content:"";position:absolute;left:91px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--paper)}
 .timeline .t{font:500 14px var(--sans);letter-spacing:.12em;color:var(--accent);padding-top:8px;text-transform:uppercase;text-align:right;padding-right:8px}
-.timeline .w{font-size:27px;line-height:1.3}
-.timeline .w small{display:block;color:var(--soft);font-size:19px}
+.timeline .w{font-size:var(--t-lead);line-height:1.3}
+.timeline .w small{display:block;color:var(--soft);font-size:var(--t-small)}
 
 .map{width:100%;height:220px;border:0;border-radius:20px;margin:6px 0 14px;background:var(--paper-2);filter:saturate(.8)}
 .route{text-align:left;margin:10px 0}
 .stop{display:flex;gap:16px;align-items:flex-start}
 .stop .ic{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid var(--gold-soft);display:flex;align-items:center;justify-content:center;font:600 14px var(--sans);color:var(--accent)}
 .stop .ic svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.6}
-.stop b{display:block;font-weight:500;font-size:25px;line-height:1.2;margin-top:3px}
-.stop span{color:var(--soft);font-size:19px}
+.stop b{display:block;font-weight:500;font-size:var(--t-lead);line-height:1.2;margin-top:3px}
+.stop span{color:var(--soft);font-size:var(--t-small)}
 .link{margin:4px 0 4px 23px;border-left:1px dashed var(--gold);padding:8px 0 8px 34px;font:400 15px var(--sans);letter-spacing:.06em;color:var(--soft)}
 .or{font:500 13px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin:20px 0 12px;text-align:center}
 
 .ways{display:grid;gap:10px;margin-top:12px}
 .ways .card{display:flex;gap:14px;align-items:flex-start;margin:0;padding:16px 18px}
 .ways .ic{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--gold-soft);display:flex;align-items:center;justify-content:center;font:600 13px var(--sans);color:var(--accent)}
-.ways p{font-size:19px;line-height:1.4}
+.ways p{font-size:var(--t-small);line-height:1.4}
 .ways .label{display:block;margin-bottom:2px}
 .ways .ic svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .dress{display:grid;gap:12px}
@@ -143,46 +144,46 @@ p{margin:0 0 14px}
 .course{margin:0 0 18px}
 .course:last-child{margin:0}
 .course .label{display:block;margin-bottom:4px}
-.course .dish{font-size:27px;line-height:1.25}
+.course .dish{font-size:var(--t-lead);line-height:1.25}
 .course .dish i{font:400 12px var(--sans);letter-spacing:.2em;color:var(--soft);font-style:normal;margin:0 10px;text-transform:uppercase}
 
 form{text-align:left}
 .person{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin:12px 0}
-.person h3{margin:0 0 12px;font-weight:400;font-style:italic;font-size:32px;text-align:center}
+.person h3{margin:0 0 12px;font-weight:400;font-style:italic;font-size:var(--t-title);text-align:center}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .choice label{position:relative}
 .choice input{position:absolute;opacity:0;pointer-events:none}
-.choice span{display:flex;align-items:center;justify-content:center;min-height:50px;text-align:center;padding:8px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:20px;line-height:1.2;background:#fff;transition:.15s}
+.choice span{display:flex;align-items:center;justify-content:center;min-height:50px;text-align:center;padding:8px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:var(--t-body);line-height:1.2;background:#fff;transition:.15s}
 .choice .nb{font-style:normal}
 .choice .sad{width:22px;height:22px;margin-left:2px;vertical-align:-5px;display:inline-block;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .choice .sad path:first-of-type{stroke-width:2.4}
 .choice input:checked + span{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
 .choice input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
-.menu-head{font:400 italic 26px var(--serif);text-align:center;margin:18px 0 2px;padding-top:16px;border-top:1px solid var(--gold-soft)}
+.menu-head{font:400 italic var(--t-lead) var(--serif);text-align:center;margin:18px 0 2px;padding-top:16px;border-top:1px solid var(--gold-soft)}
 .menu{margin-top:14px;display:none}
 .menu.show{display:block}
 .menu fieldset{border:0;padding:0;margin:0 0 12px}
 .menu legend{font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:19px;background:#fff;color:var(--ink);resize:vertical}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:var(--t-small);background:#fff;color:var(--ink);resize:vertical}
 textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .cheer{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;background:rgba(250,246,239,.88);opacity:0;transition:opacity .45s ease;pointer-events:none;text-align:center;padding:24px}
 .cheer.on{opacity:1;pointer-events:auto}
 .cheer-in{transform:scale(.9);transition:transform .6s cubic-bezier(.2,.8,.2,1.2)}
 .cheer.on .cheer-in{transform:none}
 .yay{font:normal clamp(76px,22vw,120px)/1 var(--script);color:var(--accent)}
-.cheer p{font-style:italic;font-size:clamp(24px,6.5vw,34px);margin:8px 0 6px}
+.cheer p{font-style:italic;font-size:var(--t-lead);margin:8px 0 6px}
 .cheer small{font:400 14px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .person .menu-head{border-top:0;padding-top:0;margin-top:0}
 .reply{position:relative;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:6px;padding:14px 22px 10px;box-shadow:0 16px 36px -24px rgba(61,50,54,.4)}
 .reply::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold-soft);border-radius:3px;pointer-events:none}
 .guest{padding:18px 0 20px;transition:opacity .3s}
 .guest + .guest{border-top:1px solid var(--gold-soft)}
-.guest h3{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 14px;font:300 italic 32px/1.1 var(--serif)}
+.guest h3{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 14px;font:300 italic var(--t-title)/1.1 var(--serif)}
 .guest h3::before,.guest h3::after{content:"";height:1px;width:28px;background:var(--gold-soft)}
 .opts{display:grid;gap:10px}
 .opts label{position:relative;display:block}
 .opts input{position:absolute;opacity:0;pointer-events:none}
-.opts span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:21px;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .2s,transform .15s}
+.opts span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:var(--t-body);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .2s,transform .15s}
 .opts span:hover{border-color:var(--accent)}
 .opts span:active{transform:scale(.98)}
 .opts .ic{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
@@ -195,13 +196,13 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .hint{font:500 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-align:center;margin:2px 0 0;min-height:16px}
 .email{margin:6px 0 0;padding-top:18px;border-top:1px solid var(--gold-soft);text-align:left}
 .email .label{display:block;margin-bottom:8px}
-.email input{width:100%;box-sizing:border-box;font:400 20px var(--serif);padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
+.email input{width:100%;box-sizing:border-box;font:400 var(--t-body) var(--serif);padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
 .email input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.email .note{font-size:14px;margin:8px 4px 0}
+.email .note{font-size:var(--t-note);margin:8px 4px 0}
 .confirm .foot b{font-weight:500;color:var(--ink);word-break:break-all}
 .reply .err:empty{min-height:0;margin:4px 0}
 #rsvpNote b{display:block;font-weight:500;color:var(--ink)}
-#rsvpNote span{display:block;font-size:14px}
+#rsvpNote span{display:block;font-size:var(--t-note)}
 @media (min-width:900px){.opts{grid-template-columns:1fr 1fr}.reply{padding:18px 30px 14px}}
 .stage{position:relative;margin:22px -16px 0;aspect-ratio:1/1;max-height:54vh;touch-action:pan-y}
 .photos .slide{--w:80%}
@@ -238,12 +239,17 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
   .nav{display:flex}
   .strip button{width:70px;height:70px}
 }
+.linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mail-edit{display:block;text-align:left;margin:4px 0 14px}
+.mail-edit .label{display:block;margin-bottom:8px}
+.mail-edit .err{display:block}
+.mail-edit .row{display:flex;gap:10px;justify-content:center;margin-top:10px}
 .err{color:#a63d3d;font:400 15px var(--sans);text-align:center;min-height:20px;margin:10px 0}
 .note-form textarea{min-height:170px}
 .drop{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px dashed var(--gold-soft);border-radius:18px;padding:20px 16px;margin:12px 0;cursor:pointer;background:rgba(255,255,255,.55);text-align:center;transition:.2s}
 .drop:hover{border-color:var(--gold);background:rgba(255,255,255,.8)}
 .drop svg{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linejoin:round}
-.drop b{font-weight:500;font-size:21px}
+.drop b{font-weight:500;font-size:var(--t-body)}
 .drop small{font:400 14px var(--sans);color:var(--soft)}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--paper-2)}
@@ -260,17 +266,17 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 @media (min-width:900px){#music{top:auto;bottom:24px;right:24px}}
 .confirm{position:relative;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:6px;padding:34px 26px 26px;text-align:center;box-shadow:0 16px 36px -24px rgba(61,50,54,.4)}
 .confirm::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold-soft);border-radius:3px;pointer-events:none}
-.confirm h3{font:300 italic clamp(30px,8vw,40px)/1.1 var(--serif);margin:8px 0 6px}
+.confirm h3{font:300 italic var(--t-title)/1.1 var(--serif);margin:8px 0 6px}
 .confirm .lead{margin:0 auto 18px;max-width:380px;color:var(--soft)}
 .who{border-top:1px solid var(--gold-soft);padding:16px 4px 6px}
 .who-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.who-top b{font:400 italic 26px var(--serif)}
+.who-top b{font:400 italic var(--t-lead) var(--serif)}
 .tag{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
 .tag.yes{background:var(--accent-soft);color:var(--accent)}
 .tag.no{background:var(--paper-2);color:var(--soft)}
 .dishes{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;text-align:left;align-items:baseline}
 .dishes dt{font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-.dishes dd{margin:0;font-size:20px}
+.dishes dd{margin:0;font-size:var(--t-body)}
 .confirm .foot{font:400 14px var(--sans);color:var(--soft);margin:18px 0 12px;padding-top:16px;border-top:1px solid var(--gold-soft)}
 .summary{list-style:none;padding:0;margin:0}
 .summary li{padding:4px 0}
@@ -284,7 +290,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 
 /* ---------- laptop layout ---------- */
 @media (min-width:900px){
-  body{font-size:22px}
+  :root{--t-small:20px;--t-body:23px;--t-lead:29px;--t-title:36px;--t-note:17px}
   h2{font-size:66px}
   .page{padding:90px 190px 120px}
   .page > .in{max-width:1080px}
@@ -345,10 +351,20 @@ body.solem .env-card{padding-top:8%}
 .solem-tag{display:none;font:500 10px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;position:relative;z-index:2}
 .env-card .n .amp{font:normal .7em var(--script);color:var(--accent);margin:0 .1em}
 .env-card .d{font:400 11px var(--sans);letter-spacing:.3em;color:var(--soft);margin-top:14px;padding-top:12px;border-top:1px solid var(--gold-soft);position:relative;z-index:2}
-.env-card .sp{position:absolute;bottom:30%;height:62%;width:auto;z-index:1;opacity:.95}
+.env-card .sp{position:absolute;bottom:14%;height:82%;width:auto;z-index:1;opacity:.95}
+.env-card .v{font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:10px;position:relative;z-index:2}
+.env-card .bf{width:30px;margin-top:16px;position:relative;z-index:2;animation:flap .5s ease-in-out infinite alternate}
+@media (min-width:900px){
+  .env-card .for{font-size:24px}
+  .env-card .n{font-size:52px}
+  .env-card .d{font-size:13px}
+  .env-card .v{font-size:11px}
+  .env-card .solem-tag{font-size:11px}
+  .env-card .bf{width:36px;margin-top:22px}
+}
 .env-card .sp.l{left:0}
 .env-card .sp.r{right:0}
-@media (max-width:899px){.env-card .sp{height:50%;bottom:36%}}
+@media (max-width:899px){.env-card{padding-top:7%}body.solem .env-card{padding-top:5%}.env-card .sp{height:66%;bottom:26%}.env-card .d{margin-top:8px;padding-top:7px}.env-card .v{font-size:9px;letter-spacing:.18em;margin-top:6px}.env-card .bf{display:none}.env-card .solem-tag{margin-bottom:4px}}
 .env-pocket{position:absolute;inset:0;z-index:3;pointer-events:none}
 .env-card,.env-liner{visibility:hidden}
 #envelope.open .env-card,#envelope.open .env-liner{visibility:visible}
@@ -448,6 +464,8 @@ body.solem .env-card{padding-top:8%}
       <div class="for">for</div>
       <div class="n" id="cardName"></div>
       <div class="d">06 March 2027</div>
+      <div class="v">Altro Zafferano, Singapore</div>
+      <img class="bf" src="assets/butterfly-blue.webp" alt="">
     </div>
     <div class="env-pocket"><svg viewBox="0 0 142 100" preserveAspectRatio="none">
       <defs>
@@ -550,7 +568,7 @@ body.solem .env-card{padding-top:8%}
         <div class="label">Where</div>
         <h2>Altro Zafferano</h2>
         <p>Italian dining with views over the city.</p>
-        <p class="muted" style="font-size:19px">Level 43, Ocean Financial Centre<br>10 Collyer Quay, Singapore</p>
+        <p class="muted" style="font-size:var(--t-small)">Level 43, Ocean Financial Centre<br>10 Collyer Quay, Singapore</p>
         <div class="row"><a class="btn" id="mapVenue" target="_blank" rel="noopener">Open in Google Maps</a></div>
       </div>
       <div class="reveal">
@@ -607,7 +625,7 @@ body.solem .env-card{padding-top:8%}
     <img class="flutter" src="assets/butterfly-purple.webp" alt="" style="top:18%;left:12%">
     <img class="flutter" src="assets/butterfly-blue.webp" alt="" style="top:10%;right:14%;width:30px;animation-delay:-4s">
     <div class="in reveal">
-      <p style="font-style:italic;font-size:28px;margin:0">We can't wait to celebrate with you.</p>
+      <p style="font-style:italic;font-size:var(--t-lead);margin:0">We can't wait to celebrate with you.</p>
       <h2 class="names"><span class="n">kah ming</span><span class="amp">&amp;</span><span class="n">jed</span></h2>
       <div class="year">06 March 2027</div>
       <div class="small-count" id="daysLeft"></div>
@@ -639,7 +657,7 @@ const CONFIG = {
   START_SOLEM: "2027-03-06T10:30:00+08:00",
   END: "2027-03-06T15:00:00+08:00",        // the day ends at 3pm
   VENUE: "Altro Zafferano, Level 43, Ocean Financial Centre, 10 Collyer Quay, Singapore",
-  MUSIC: "builtin",                        // "builtin" plays our music-box waltz; or a file path like "assets/music.mp3"
+  MUSIC: "builtin",                        // "builtin" plays Jesu, Joy on harp; or a file path like "assets/music.mp3"
 };
 
 const COURSES = [
@@ -786,10 +804,11 @@ function renderRsvp(editing) {
         ${p.attending === "yes" ? `<dl class="dishes">${COURSES.map(c => `<dt>${c.label}</dt><dd>${esc(p[c.key] || "")}</dd>`).join("")}</dl>` : ""}
       </div>`).join("")}
       ${locked ? `<p class="foot">Replies are now closed. If anything has changed, please message us.</p>`
-               : `<p class="foot">${rsvp.email && yes.length ? `Updates will go to <b>${esc(rsvp.email)}</b>.<br>` : ""}Plans changed? You can update this until 06&nbsp;January&nbsp;2027.</p>
+               : `<p class="foot">${rsvp.email && yes.length ? `<span id="mailLine">Updates will go to <b>${esc(rsvp.email)}</b>. <button type="button" class="linkbtn" id="mailBtn">Change</button></span><br>` : ""}Plans changed? You can update this until 06&nbsp;January&nbsp;2027.</p>
                   <div class="row"><button class="btn" type="button" id="editBtn">Change my reply</button></div>`}
     </div>`;
     const b = $("#editBtn"); if (b) b.onclick = () => renderRsvp(true);
+    const m = $("#mailBtn"); if (m) m.onclick = changeEmail;
     return;
   }
   if (locked) { body.innerHTML = `<p>Replies are now closed. If anything has changed, please message us.</p>`; return; }
@@ -798,6 +817,29 @@ function renderRsvp(editing) {
   draft = gs.map((g, i) => ({ ...(prev[i] || {}) }));
   draftEmail = rsvp?.email || "";
   rsvpStep1();
+}
+
+// Fix the email on a reply that's already in, without going through the steps again
+function changeEmail() {
+  const line = $("#mailLine");
+  line.outerHTML = `<span class="email mail-edit" id="mailEdit">
+    <label class="label" for="mailIn">Your email</label>
+    <input id="mailIn" type="email" inputmode="email" autocomplete="email" value="${esc(rsvp.email || "")}">
+    <span class="err" id="mailErr" role="alert"></span>
+    <span class="row"><button class="btn" type="button" id="mailCancel">Cancel</button><button class="btn solid" type="button" id="mailSave">Save</button></span>
+  </span>`;
+  const inp = $("#mailIn"), err = $("#mailErr");
+  inp.focus(); inp.select();
+  $("#mailCancel").onclick = () => renderRsvp();
+  $("#mailSave").onclick = async e => {
+    const v = inp.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = "That email doesn't look right. Please check it."; inp.focus(); return; }
+    if (v === rsvp.email) return renderRsvp();
+    draft = invite.guests.map((g, i) => ({ ...(rsvp.people[i] || {}) }));
+    draftEmail = v;
+    await sendRsvp(e.currentTarget, err);
+  };
+  inp.onkeydown = e => { if (e.key === "Enter") $("#mailSave").click(); };
 }
 
 // Step 1: can each guest come?
@@ -815,7 +857,7 @@ function rsvpStep1() {
         </div>
       </div>`).join("")}
     <p class="hint" id="hint">${pair ? "Tap one for each of you" : "Tap one to reply"}</p>
-    ${rsvp ? `<p class="note" style="text-align:center;font-size:14px;margin:4px 0 0">Your last answer is marked. Tap it again to keep it.</p>` : ""}
+    ${rsvp ? `<p class="note" style="text-align:center;font-size:var(--t-note);margin:4px 0 0">Your last answer is marked. Tap it again to keep it.</p>` : ""}
     <div class="err" id="err" role="alert"></div>
   </form>`;
   const form = $("#form"), hint = $("#hint");
@@ -1003,7 +1045,7 @@ async function sendNote(e) {
   }
   const missed = picked.length - sent;
   $("#noteBody").innerHTML = `<div class="card" style="text-align:center"><span class="label">Thank you</span>
-    <p style="font-size:24px;font-style:italic;margin:6px 0 8px">We got it, and it means a lot.</p>
+    <p style="font-size:var(--t-lead);font-style:italic;margin:6px 0 8px">We got it, and it means a lot.</p>
     ${sent ? `<p class="muted">${sent} photo${sent > 1 ? "s" : ""} added.</p>` : ""}
     ${missed ? `<p class="note">${missed} photo${missed > 1 ? "s" : ""} didn't send. You can try them again.</p>` : ""}
     ${demoMode ? `<p class="note">Preview mode: nothing was saved.</p>` : ""}
@@ -1012,16 +1054,26 @@ async function sendNote(e) {
 }
 
 /* ---------- music: starts when the envelope opens, with a button to pause ---------- */
-// An original music-box waltz in F major, played by the browser. No file needed.
-const WALTZ = {
-  bpm: 84,
-  chords: [[53, 57, 60], [50, 53, 57], [46, 50, 53], [48, 52, 55], [53, 57, 60], [45, 48, 52], [46, 50, 53], [48, 52, 55],
-           [50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55], [46, 50, 53], [48, 52, 55], [53, 57, 60], [53, 57, 60]],
-  tune: [[[69, 2], [72, 1]], [[74, 2], [72, 1]], [[70, 1], [69, 1], [67, 1]], [[67, 2], [64, 1]],
-         [[65, 1], [69, 1], [72, 1]], [[76, 2], [72, 1]], [[74, 1], [72, 1], [70, 1]], [[72, 3]],
-         [[74, 2], [77, 1]], [[77, 1], [74, 1], [70, 1]], [[72, 2], [69, 1]], [[67, 2], [72, 1]],
-         [[74, 1], [72, 1], [70, 1]], [[69, 1], [67, 1], [64, 1]], [[65, 3]], [[0, 3]]],
-};
+// Bach's "Jesu, Joy of Man's Desiring", arranged simply for harp and played by the browser. No file needed.
+// Each bar is nine notes of flowing triplets over a low note and a soft chord.
+const SONG = (() => {
+  const G = [43, [55, 59, 62, 67]], C = [48, [52, 55, 60, 64]], D7 = [50, [54, 57, 60, 62]], Em = [40, [52, 55, 59, 64]];
+  const n = (...ms) => ms.map(m => [m, 1]);
+  const prog = [G, Em, C, D7, G, Em, C, G];
+  const tune = [n(67, 69, 71, 74, 72, 72, 76, 74, 74), n(79, 78, 79, 74, 71, 67, 69, 71, 72),
+                n(74, 76, 74, 72, 71, 69, 71, 67, 66), n(67, 69, 62, 66, 69, 72, 71, 69, 71),
+                n(67, 69, 71, 74, 72, 72, 76, 74, 74), n(79, 78, 79, 74, 71, 67, 69, 71, 72),
+                n(74, 76, 74, 72, 71, 69, 71, 67, 66), [[67, 9]]];
+  const ev = [];   // [beat, note, how long it rings, volume]
+  prog.forEach(([low, up], i) => {
+    const t = i * 9;
+    ev.push([t, low, 3.4, .18]);
+    [[0, 1], [1, 2], [2, 3]].forEach((ks, j) => ks.forEach(k => ev.push([t + j * 3, up[k], 1.9, .065])));
+    let x = t; for (const [m, d] of tune[i]) { ev.push([x, m, 2.6, .24]); x += d; }
+  });
+  ev.sort((p, q) => p[0] - q[0]);
+  return { bpm: 186, beats: prog.length * 9, ev };
+})();
 let music = null;
 function makeMusicBox() {
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1035,7 +1087,7 @@ function makeMusicBox() {
   master.connect(tone); tone.connect(ctx.destination); tone.connect(verb); verb.connect(wet); wet.connect(ctx.destination);
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function pluck(m, t, vol, ring) {
-    [[1, 1], [2, .28], [3.01, .12], [5.4, .04]].forEach(([mult, amp]) => {
+    [[1, 1], [2, .5], [3, .18], [4.02, .06]].forEach(([mult, amp]) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.type = "sine"; o.frequency.value = hz(m) * mult;
       g.gain.setValueAtTime(0, t);
@@ -1044,15 +1096,14 @@ function makeMusicBox() {
       o.connect(g); g.connect(master); o.start(t); o.stop(t + ring + .05);
     });
   }
-  const beat = 60 / WALTZ.bpm;
-  let bar = 0, next = ctx.currentTime + .15;
+  const beat = 60 / SONG.bpm, loop = SONG.beats * beat;
+  let start = ctx.currentTime + .15, i = 0;
   function schedule() {
-    while (next < ctx.currentTime + .6) {
-      const ch = WALTZ.chords[bar];
-      pluck(ch[0] - 12, next, .22, 2.4); pluck(ch[1], next + beat, .12, 1.6); pluck(ch[2], next + beat * 2, .12, 1.6);
-      let t = next;
-      for (const [m, d] of WALTZ.tune[bar]) { if (m) pluck(m, t, .3, 2.2); t += d * beat; }
-      next += beat * 3; bar = (bar + 1) % WALTZ.chords.length;
+    while (true) {
+      const [b, m, ring, vol] = SONG.ev[i], t = start + b * beat;
+      if (t > ctx.currentTime + .6) break;
+      pluck(m, t, vol, ring);
+      if (++i === SONG.ev.length) { i = 0; start += loop; }
     }
   }
   const timer = setInterval(schedule, 120); schedule();
