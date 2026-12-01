@@ -328,10 +328,11 @@ body.solem .cover .where b{font-weight:500;color:var(--gold)}
 .env-head{position:relative;text-align:center;margin-bottom:30px;transition:opacity .5s}
 .env-head small{display:block;font:500 12px var(--sans);letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
 .env-head div{font:400 italic clamp(38px,10.5vw,58px)/1.15 var(--serif);color:var(--ink);margin-top:10px;letter-spacing:.01em}
-.env-wrap{position:relative;width:min(400px,88vw);aspect-ratio:1.42;perspective:1500px;cursor:pointer;outline:none}
+.env-wrap{position:relative;width:min(400px,88vw);aspect-ratio:1.42;perspective:1500px;cursor:pointer;outline:none;transition:margin-top 1.1s cubic-bezier(.3,.7,.2,1) .9s}
+#envelope.open .env-wrap{margin-top:5%}
 @media (min-width:900px){.env-wrap{width:580px}}
 .env-back{position:absolute;inset:0;border-radius:6px;background:#e7dccb;box-shadow:0 40px 70px -30px rgba(61,50,54,.55),0 2px 0 rgba(255,255,255,.6) inset}
-.env-liner{position:absolute;inset:3% 3% 42% 3%;border-radius:4px 4px 0 0;overflow:hidden;background:#efdcd6 url(assets/paper.webp);background-size:400px auto;background-blend-mode:multiply}
+.env-liner{position:absolute;inset:3.5% 3.5% 42% 3.5%;border-radius:3px 3px 0 0;overflow:hidden;background:radial-gradient(circle,rgba(179,144,88,.42) 1px,transparent 1.6px) 0 0/13px 13px,radial-gradient(circle,rgba(176,100,111,.22) 1px,transparent 1.6px) 6.5px 6.5px/13px 13px,#f2e0d9 url(assets/paper.webp);background-blend-mode:normal,normal,multiply;box-shadow:inset 0 0 0 1px rgba(179,144,88,.25)}
 .env-liner img,.env-flap .b img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:.95}
 .env-card{position:absolute;left:7%;right:7%;top:7%;height:86%;z-index:2;background:var(--paper) url(assets/paper.webp);background-size:500px auto;border-radius:3px;box-shadow:0 2px 12px rgba(60,40,30,.14);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12%;text-align:center;overflow:hidden;transition:transform 1.1s cubic-bezier(.3,.7,.2,1) 1.05s}
@@ -350,13 +351,15 @@ body.solem .env-card{padding-top:8%}
 .env-pocket{position:absolute;inset:0;z-index:3;pointer-events:none}
 .env-card,.env-liner{visibility:hidden}
 #envelope.open .env-card,#envelope.open .env-liner{visibility:visible}
-.env-back{background:#ebe1d1}
-.env-pocket svg{width:100%;height:100%;display:block}
+.env-back{background:#e9dfcd}
+.env-pocket svg{width:100%;height:100%;display:block;overflow:visible}
+.env-pocket::after{content:"";position:absolute;inset:0;background:url(assets/paper.webp);background-size:500px auto;mix-blend-mode:multiply;opacity:.45;clip-path:polygon(0 0,50% 54.5%,100% 0,100% 100%,0 100%);border-radius:0 0 6px 6px}
 .env-flap{position:absolute;left:0;right:0;top:0;height:54%;z-index:5;transform-origin:top center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,0,.3,1) .45s,z-index 0s .95s}
 .env-flap .f,.env-flap .b{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .env-flap .f{background:linear-gradient(180deg,#f3ebde,#e9ddc9)}
 .env-flap .f::after{content:"";position:absolute;inset:0;background:url(assets/paper.webp);background-size:500px auto;mix-blend-mode:multiply;opacity:.5}
-.env-flap .b{transform:rotateX(180deg);background:#efdcd6 url(assets/paper.webp);background-size:400px auto;background-blend-mode:multiply}
+.env-flap .b{clip-path:polygon(0 100%,100% 100%,50% 0);transform:rotateX(180deg);background:#efe6d7 url(assets/paper.webp);background-size:500px auto;background-blend-mode:multiply}
+.env-flap .b::before{content:"";position:absolute;inset:0;clip-path:polygon(5% 96%,95% 96%,50% 10%);background:radial-gradient(circle,rgba(179,144,88,.42) 1px,transparent 1.6px) 0 0/13px 13px,radial-gradient(circle,rgba(176,100,111,.22) 1px,transparent 1.6px) 6.5px 6.5px/13px 13px,#f2e0d9 url(assets/paper.webp);background-blend-mode:normal,normal,multiply}
 .env-edge{position:absolute;inset:0;z-index:6;pointer-events:none;transition:opacity .4s}
 .env-edge svg{width:100%;height:100%}
 .ribbon{position:absolute;left:0;right:0;top:calc(54% - 9px);height:18px;z-index:7;display:flex;pointer-events:none}
@@ -446,10 +449,19 @@ body.solem .env-card{padding-top:8%}
       <div class="d">06 March 2027</div>
     </div>
     <div class="env-pocket"><svg viewBox="0 0 142 100" preserveAspectRatio="none">
-      <path d="M0 0 L71 54.5 L0 100Z" fill="#f1e8da"/>
-      <path d="M142 0 L71 54.5 L142 100Z" fill="#ede3d3"/>
-      <path d="M0 100 L71 46 L142 100Z" fill="#f5eee2"/>
-      <path d="M0 100 L71 46 L142 100" fill="none" stroke="#dccdb5" stroke-width=".35"/>
+      <defs>
+        <linearGradient id="pkL" x1="0" x2="1"><stop offset="0" stop-color="#f4ecdf"/><stop offset="1" stop-color="#ebdfcc"/></linearGradient>
+        <linearGradient id="pkR" x1="1" x2="0"><stop offset="0" stop-color="#efe6d8"/><stop offset="1" stop-color="#e5d7c1"/></linearGradient>
+        <linearGradient id="pkB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f8f2e8"/><stop offset="1" stop-color="#f0e6d6"/></linearGradient>
+        <filter id="pkS" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="-.4" stdDeviation=".9" flood-color="#5e4634" flood-opacity=".2"/></filter>
+        <filter id="pkSL" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".5" dy="0" stdDeviation=".9" flood-color="#5e4634" flood-opacity=".16"/></filter>
+        <filter id="pkSR" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="-.5" dy="0" stdDeviation=".9" flood-color="#5e4634" flood-opacity=".16"/></filter>
+      </defs>
+      <path d="M0 0 L71 54.5 L0 100Z" fill="url(#pkL)" filter="url(#pkSL)"/>
+      <path d="M142 0 L71 54.5 L142 100Z" fill="url(#pkR)" filter="url(#pkSR)"/>
+      <path d="M0 0 L71 54.5 M142 0 L71 54.5" fill="none" stroke="#d9c8ad" stroke-width=".3"/>
+      <path d="M0 100 L71 46 L142 100Z" fill="url(#pkB)" filter="url(#pkS)"/>
+      <path d="M0 100 L71 46 L142 100" fill="none" stroke="#cfb991" stroke-width=".35"/>
     </svg></div>
     <div class="env-flap"><div class="f"></div><div class="b"></div></div>
     <div class="env-edge"><svg viewBox="0 0 142 100" preserveAspectRatio="none"><path d="M2 1.5 L71 52.5 L140 1.5" fill="none" stroke="#c9ab72" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".8"/></svg></div>
