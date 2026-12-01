@@ -204,10 +204,11 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 #rsvpNote span{display:block;font-size:14px}
 @media (min-width:900px){.opts{grid-template-columns:1fr 1fr}.reply{padding:18px 30px 14px}}
 .stage{position:relative;margin:22px auto 0;width:min(100%,calc(60vh * .8));aspect-ratio:4/5;touch-action:pan-y}
-@media (max-width:899px){.stage .slide .bg{display:none}.stage .slide .ph{object-fit:cover}}
+@media (max-width:899px){.stage .slide .bg{display:none}.stage .slide .ph{object-fit:cover}.stage .slide.whole .bg{display:block}.stage .slide.whole .ph{object-fit:contain}}
 .slides{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:var(--paper-2);box-shadow:0 26px 50px -28px rgba(61,50,54,.6)}
 .slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s ease}
 .slide.on{opacity:1}
+.slide picture{display:contents}
 .slide .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(24px) saturate(1.15);opacity:.6}
 .slide .ph{position:relative;display:block;width:100%;height:100%;object-fit:contain}
 .slide.on .ph{animation:kb 7s ease-out both}
@@ -479,11 +480,11 @@ body.solem .env-card{padding-top:8%}
       <div class="stage" id="stage">
         <img class="sp l" src="assets/sprig-left.webp" alt="">
         <img class="sp r" src="assets/sprig-right.webp" alt="">
-        <div class="slides"><figure class="slide on"><img class="bg" src="assets/us-1.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-1.jpg" alt="kah ming and jed, photo 1 of 4"></figure><figure class="slide"><img class="bg" src="assets/us-2.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-2.jpg" alt="kah ming and jed, photo 2 of 4" loading="lazy"></figure><figure class="slide"><img class="bg" src="assets/us-3.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-3.jpg" alt="kah ming and jed, photo 3 of 4" loading="lazy"></figure><figure class="slide"><img class="bg" src="assets/us-4.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-4.jpg" alt="kah ming and jed, photo 4 of 4" loading="lazy"></figure></div>
+        <div class="slides"><figure class="slide on whole"><picture><source media="(min-width:900px)" srcset="assets/us-1-wide.jpg"><img class="bg" src="assets/us-1.jpg" alt="" aria-hidden="true"></picture><picture><source media="(min-width:900px)" srcset="assets/us-1-wide.jpg"><img class="ph" src="assets/us-1.jpg" alt="kah ming and jed, photo 1 of 5"></picture></figure><figure class="slide"><img class="bg" src="assets/us-2.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-2.jpg" alt="kah ming and jed, photo 2 of 5" loading="lazy"></figure><figure class="slide"><img class="bg" src="assets/us-3.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-3.jpg" alt="kah ming and jed, photo 3 of 5" loading="lazy"></figure><figure class="slide"><img class="bg" src="assets/us-4.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-4.jpg" alt="kah ming and jed, photo 4 of 5" loading="lazy"></figure><figure class="slide"><img class="bg" src="assets/us-5.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-5.jpg" alt="kah ming and jed, photo 5 of 5" loading="lazy"></figure></div>
         <button type="button" class="nav prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="nav next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="strip" id="strip"><button type="button" class="on" aria-label="Show photo 1"><img src="assets/us-1.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 2"><img src="assets/us-2.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 3"><img src="assets/us-3.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 4"><img src="assets/us-4.jpg" alt=""></button></div>
+      <div class="strip" id="strip"><button type="button" class="on" aria-label="Show photo 1"><img src="assets/us-1.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 2"><img src="assets/us-2.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 3"><img src="assets/us-3.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 4"><img src="assets/us-4.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 5"><img src="assets/us-5.jpg" alt=""></button></div>
     </div>
   </section>
 
