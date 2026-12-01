@@ -203,21 +203,34 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 #rsvpNote b{display:block;font-weight:500;color:var(--ink)}
 #rsvpNote span{display:block;font-size:14px}
 @media (min-width:900px){.opts{grid-template-columns:1fr 1fr}.reply{padding:18px 30px 14px}}
-.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -26px 0;padding:8px 8% 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.gallery::-webkit-scrollbar{display:none}
-.gallery figure{flex:0 0 84%;margin:0;scroll-snap-align:center;aspect-ratio:3/4;max-height:62vh;border-radius:22px;overflow:hidden;background:var(--paper-2);box-shadow:0 22px 40px -24px rgba(61,50,54,.55)}
-.gallery img{width:100%;height:100%;object-fit:cover;display:block}
-.gdots{display:flex;justify-content:center;gap:8px}
-.gdots i{width:7px;height:7px;border-radius:4px;background:var(--gold-soft);transition:.3s}
-.gdots i.on{width:22px;background:var(--accent)}
+.stage{position:relative;margin:22px auto 0;width:min(100%,calc(60vh * .8));aspect-ratio:4/5;touch-action:pan-y}
+@media (max-width:899px){.stage .slide .bg{display:none}.stage .slide .ph{object-fit:cover}}
+.slides{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:var(--paper-2);box-shadow:0 26px 50px -28px rgba(61,50,54,.6)}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s ease}
+.slide.on{opacity:1}
+.slide .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(24px) saturate(1.15);opacity:.6}
+.slide .ph{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.slide.on .ph{animation:kb 7s ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.04)}}
+.stage .sp{position:absolute;z-index:3;pointer-events:none;height:34%}
+.stage .sp.l{left:-20px;bottom:-16px}
+.stage .sp.r{right:-18px;top:-18px}
+.nav{position:absolute;top:50%;z-index:4;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid var(--gold-soft);background:rgba(250,246,239,.88);cursor:pointer;display:none;align-items:center;justify-content:center;transition:background .2s}
+.nav:hover{background:#fff}
+.nav svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav.prev{left:14px}.nav.next{right:14px}
+.strip{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.strip button{width:54px;height:54px;padding:0;border-radius:14px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;opacity:.55;transition:opacity .3s,border-color .3s,transform .3s}
+.strip button img{width:100%;height:100%;object-fit:cover;display:block}
+.strip button.on{opacity:1;border-color:var(--accent);transform:translateY(-2px)}
 @media (min-width:900px){
-  .photos > .in{max-width:1180px}
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;overflow:visible;margin:28px -60px 0;padding:0 0 40px}
-  .gallery figure{aspect-ratio:3/4;transition:transform .4s}
-  .gallery figure:nth-child(even){transform:translateY(36px)}
-  .gallery figure:hover{transform:translateY(-6px)}
-  .gallery figure:nth-child(even):hover{transform:translateY(30px)}
-  .gdots{display:none}
+  .photos > .in{max-width:1000px}
+  .stage{width:min(920px,100%);height:min(56vh,520px);aspect-ratio:auto}
+  .stage .sp{height:40%}
+  .stage .sp.l{left:-46px;bottom:-26px}
+  .stage .sp.r{right:-40px;top:-30px}
+  .nav{display:flex}
+  .strip button{width:70px;height:70px}
 }
 .err{color:#a63d3d;font:400 15px var(--sans);text-align:center;min-height:20px;margin:10px 0}
 .note-form textarea{min-height:170px}
@@ -463,8 +476,14 @@ body.solem .env-card{padding-top:8%}
     <img class="flutter" src="assets/butterfly-blue.webp" alt="" style="top:8%;right:10%;width:30px;animation-delay:-2s">
     <div class="in reveal">
       <div class="label">A little of us</div>
-      <div class="gallery" id="gallery"><figure><img src="assets/us-1.jpg" alt="kah ming and jed" loading="lazy" style="object-position:center 60%"></figure><figure><img src="assets/us-2.jpg" alt="kah ming and jed" loading="lazy" style="object-position:center"></figure><figure><img src="assets/us-3.jpg" alt="kah ming and jed" loading="lazy" style="object-position:center 70%"></figure><figure><img src="assets/us-4.jpg" alt="kah ming and jed" loading="lazy" style="object-position:center 70%"></figure></div>
-      <div class="gdots" id="gdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="stage" id="stage">
+        <img class="sp l" src="assets/sprig-left.webp" alt="">
+        <img class="sp r" src="assets/sprig-right.webp" alt="">
+        <div class="slides"><figure class="slide on"><img class="bg" src="assets/us-1.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-1.jpg" alt="kah ming and jed, photo 1 of 4"></figure><figure class="slide"><img class="bg" src="assets/us-2.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-2.jpg" alt="kah ming and jed, photo 2 of 4" loading="lazy"></figure><figure class="slide"><img class="bg" src="assets/us-3.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-3.jpg" alt="kah ming and jed, photo 3 of 4" loading="lazy"></figure><figure class="slide"><img class="bg" src="assets/us-4.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-4.jpg" alt="kah ming and jed, photo 4 of 4" loading="lazy"></figure></div>
+        <button type="button" class="nav prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="nav next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="strip" id="strip"><button type="button" class="on" aria-label="Show photo 1"><img src="assets/us-1.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 2"><img src="assets/us-2.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 3"><img src="assets/us-3.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 4"><img src="assets/us-4.jpg" alt=""></button></div>
     </div>
   </section>
 
@@ -1060,13 +1079,29 @@ function setupFlyers() {
 
 /* ---------- photo page: swipe on phones, with dots ---------- */
 function setupGallery() {
-  const g = $("#gallery"), dots = $$("#gdots i");
-  if (!g) return;
-  g.addEventListener("scroll", () => {
-    const f = g.querySelector("figure"), step = f.offsetWidth + 14;
-    const i = Math.min(dots.length - 1, Math.round(g.scrollLeft / step));
-    dots.forEach((d, k) => d.classList.toggle("on", k === i));
-  }, { passive: true });
+  const stage = $("#stage");
+  if (!stage) return;
+  const slides = $$("#stage .slide"), thumbs = $$("#strip button");
+  let at = 0, timer = null, seen = false;
+  const show = i => {
+    at = (i + slides.length) % slides.length;
+    slides.forEach((el, k) => el.classList.toggle("on", k === at));
+    thumbs.forEach((el, k) => el.classList.toggle("on", k === at));
+  };
+  // turns slowly on its own while the page is on screen; any tap restarts the clock
+  const play = () => { clearInterval(timer); if (seen) timer = setInterval(() => show(at + 1), 5500); };
+  const go = i => { show(i); play(); };
+  thumbs.forEach((b, k) => b.onclick = () => go(k));
+  stage.querySelector(".prev").onclick = () => go(at - 1);
+  stage.querySelector(".next").onclick = () => go(at + 1);
+  let x0 = null;
+  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1));
+  });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; seen ? play() : clearInterval(timer); }, { threshold: .5 }).observe(stage);
 }
 
 /* ---------- calendar ---------- */
