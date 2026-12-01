@@ -230,6 +230,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
   .photos > .in{max-width:1000px}
   .stage{width:min(980px,100%);height:min(56vh,520px);max-height:none;margin:22px auto 0;aspect-ratio:auto}
   .photos .slide{--w:62%}
+  .slides{overflow:visible}
   .nav.prev{left:4px}.nav.next{right:4px}
   .stage .sp{height:40%}
   .stage .sp.l{left:-46px;bottom:-26px}
@@ -494,13 +495,11 @@ body.solem .env-card{padding-top:8%}
     <div class="in reveal">
       <div class="label">A little of us</div>
       <div class="stage" id="stage">
-        <img class="sp l" src="assets/sprig-left.webp" alt="">
-        <img class="sp r" src="assets/sprig-right.webp" alt="">
-        <div class="slides"><figure class="slide on whole"><picture><source media="(min-width:900px)" srcset="assets/us-1-wide.jpg"><img class="bg" src="assets/us-1.jpg" alt="" aria-hidden="true"></picture><picture><source media="(min-width:900px)" srcset="assets/us-1-wide.jpg"><img class="ph" src="assets/us-1.jpg" alt="kah ming and jed, photo 1 of 4"></picture></figure><figure class="slide"><img class="bg" src="assets/us-2.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-2.jpg" alt="kah ming and jed, photo 2 of 4" loading="lazy"></figure><figure class="slide whole"><picture><img class="bg" src="assets/us-4.jpg" alt="" aria-hidden="true"></picture><picture><img class="ph" src="assets/us-4.jpg" alt="kah ming and jed, photo 3 of 4" loading="lazy"></picture></figure><figure class="slide"><img class="bg" src="assets/us-5.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-5.jpg" alt="kah ming and jed, photo 4 of 4" loading="lazy"></figure></div>
+        <div class="slides"><figure class="slide on whole"><picture><source media="(min-width:900px)" srcset="assets/us-1-pair.jpg?v=3"><img class="bg" src="assets/us-1.jpg?v=3" alt="" aria-hidden="true"></picture><picture><source media="(min-width:900px)" srcset="assets/us-1-pair.jpg?v=3"><img class="ph" src="assets/us-1.jpg?v=3" alt="kah ming and jed, photo 1 of 4"></picture></figure><figure class="slide"><img class="bg" src="assets/us-2.jpg?v=3" alt="" aria-hidden="true"><img class="ph" src="assets/us-2.jpg?v=3" alt="kah ming and jed, photo 2 of 4" loading="lazy"></figure><figure class="slide whole"><picture><img class="bg" src="assets/us-4.jpg?v=3" alt="" aria-hidden="true"></picture><picture><img class="ph" src="assets/us-4.jpg?v=3" alt="kah ming and jed, photo 3 of 4" loading="lazy"></picture></figure><figure class="slide"><img class="bg" src="assets/us-5.jpg?v=3" alt="" aria-hidden="true"><img class="ph" src="assets/us-5.jpg?v=3" alt="kah ming and jed, photo 4 of 4" loading="lazy"></figure></div>
         <button type="button" class="nav prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="nav next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="strip" id="strip"><button type="button" class="on" aria-label="Show photo 1"><img src="assets/us-1.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 2"><img src="assets/us-2.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 3"><img src="assets/us-4.jpg" alt=""></button><button type="button" class="" aria-label="Show photo 4"><img src="assets/us-5.jpg" alt=""></button></div>
+      <div class="strip" id="strip"><button type="button" class="on" aria-label="Show photo 1"><img src="assets/us-1.jpg?v=3" alt=""></button><button type="button" class="" aria-label="Show photo 2"><img src="assets/us-2.jpg?v=3" alt=""></button><button type="button" class="" aria-label="Show photo 3"><img src="assets/us-4.jpg?v=3" alt=""></button><button type="button" class="" aria-label="Show photo 4"><img src="assets/us-5.jpg?v=3" alt=""></button></div>
     </div>
   </section>
 
