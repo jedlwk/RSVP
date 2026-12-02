@@ -296,6 +296,18 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .end .names{margin:16px 0 18px}
 .small-count{font:500 14px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-top:14px}
 
+/* phones: the venue page fits one screen. The map has its own "Open in Maps" link, so the big button goes */
+@media (max-width:899px){
+  [data-name="Venue and parking"] .row{display:none}
+  [data-name="Venue and parking"] p{margin-bottom:8px}
+  .map{height:170px;margin:4px 0 10px}
+  .ways{gap:8px;margin-top:8px}
+  .ways .card{padding:11px 14px;gap:12px}
+  .ways .ic{width:36px;height:36px}
+  .ways .ic svg{width:20px;height:20px}
+  .ways p{font-size:15px;line-height:1.35;margin:0}
+}
+
 /* phones: the big display type a step smaller */
 @media (max-width:899px){
   h2{font-size:40px}
