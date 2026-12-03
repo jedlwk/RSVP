@@ -150,7 +150,7 @@ p{margin:0 0 14px}
 .dress .ico{flex:none;width:66px;height:88px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .dress .ico .fl{fill:var(--accent-soft);stroke:none}
 .dress .ico{width:56px;height:64px}
-.dress .ico.tall{width:44px;height:76px;margin:0 6px}
+.dress .ico.tall{width:54px;height:74px;margin:0 1px}
 .dress .ico .fb{fill:#f3ecdd;stroke:none}
 
 .palette{text-align:center;margin-bottom:6px}
@@ -799,8 +799,8 @@ function render() {
 
   const sw = [["blush", "#efbcbf"], ["peach", "#f5cfac"], ["butter", "#f2e1a0"], ["sage", "#c3d5b0"], ["sky", "#b8d0e6"], ["lilac", "#d2c1e3"]];
   let d = `<div class="palette"><span class="label">Spring colours</span><div class="swatches">${sw.map(([n, c]) => `<span class="sw"><i style="--c:${c}"></i>${n}</span>`).join("")}</div></div>`;
-  // fine line drawings: a simple gown for ladies, a blazer for gents
-  const DRESS = `<svg class="ico tall" viewBox="8 3 44 76" aria-hidden="true"><path class="fl" d="M25.5 14 L30 21 L34.5 14 Q35.8 22 33.6 30 Q39 50 46 74 Q38 77 30 75.6 Q22 77 14 74 Q21 50 26.4 30 Q24.2 22 25.5 14 Z"/><path d="M25.2 6.5 L25.5 14 M34.8 6.5 L34.5 14"/><path d="M25.5 14 L30 21 L34.5 14 Q35.8 22 33.6 30 Q39 50 46 74 Q38 77 30 75.6 Q22 77 14 74 Q21 50 26.4 30 Q24.2 22 25.5 14 Z"/><path d="M26.4 30 Q30 31.4 33.6 30"/><path d="M28.6 31.2 Q25 52 21.5 76 M31.6 31.2 Q35.5 53 39 76.2 M30 31.4 Q30.5 55 30 75.6" stroke-opacity=".4"/></svg>`;
+  // fine line drawings: a simple dress for ladies, a blazer for gents
+  const DRESS = `<svg class="ico tall" viewBox="6 3 48 66" aria-hidden="true"><path class="fl" d="M21 6 L25 6 Q30 15 35 6 L39 6 Q38.5 13 42 19 Q41 26 38 31 Q44 47 50 64 Q30 69 10 64 Q16 47 22 31 Q19 26 18 19 Q21.5 13 21 6 Z"/><path d="M21 6 L25 6 Q30 15 35 6 L39 6 Q38.5 13 42 19 Q41 26 38 31 Q44 47 50 64 Q30 69 10 64 Q16 47 22 31 Q19 26 18 19 Q21.5 13 21 6 Z"/></svg>`;
   const BLAZER = `<svg class="ico" viewBox="5 15 50 56" aria-hidden="true"><path class="fb" d="M24 19 L12 24 L9 60 L14.5 61 L15.5 36 L16 68 L44 68 L44.5 36 L45.5 61 L51 60 L48 24 L36 19 Z"/><path d="M24 19 L12 24 L9 60 L14.5 61 L15.5 36 M15.5 36 L16 68 L44 68 L44.5 36 M44.5 36 L45.5 61 L51 60 L48 24 L36 19"/><path d="M26 19 L30 26 L34 19"/><path d="M24 19 L21 28 L24.5 30 L30 46 L35.5 30 L39 28 L36 19"/><path d="M30 46 L30 68"/><circle cx="32.5" cy="52" r="1"/><circle cx="32.5" cy="59" r="1"/></svg>`;
   if (hasF) d += `<div class="card">${DRESS}<div><span class="label">Ladies</span><p>A spring dress or outfit. Pastels, light prints and florals all work.</p></div></div>`;
   if (hasM) d += `<div class="card">${BLAZER}<div><span class="label">Gents</span><p>${solem ? "Business casual with a blazer. Spring colours or a floral touch are welcome." : "Smart casual with a blazer, and sneakers are fine. Spring colours or a floral touch are welcome."}</p></div></div>`;
