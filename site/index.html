@@ -277,7 +277,11 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .mail-edit{display:block;text-align:left;margin:4px 0 14px}
 .mail-edit .label{display:block;margin-bottom:8px}
 .mail-edit .err{display:block}
+fieldset.miss legend{color:var(--accent)}
+fieldset.miss .choice span{border-color:var(--accent);animation:nudge .5s ease 2}
+@keyframes nudge{50%{transform:translateX(4px)}}
 .mail-edit .row{display:flex;gap:10px;justify-content:center;margin-top:10px}
+p,h2,h3,.pcap{text-wrap:pretty}
 .err{color:#a63d3d;font:400 15px var(--sans);text-align:center;min-height:20px;margin:10px 0}
 .note-form textarea{min-height:170px}
 .drop{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px dashed var(--gold-soft);border-radius:18px;padding:20px 16px;margin:12px 0;cursor:pointer;background:rgba(255,255,255,.55);text-align:center;transition:.2s}
@@ -395,6 +399,8 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
   .timeline{margin-left:0}
   .map{height:280px;margin:0}
   .page.end{padding-bottom:0}
+  .page.cover{padding-top:34px;padding-bottom:0}
+  .cover .meadow img{height:34vh}
   .end > .in{display:grid;grid-template-columns:auto auto;column-gap:64px;align-items:center;justify-content:center;text-align:left;max-width:none}
   .end > .in > *:not(.arch){grid-column:2}
   .arch{grid-column:1;grid-row:1 / span 6;width:250px;margin:0}
@@ -665,7 +671,7 @@ body.solem .env-card{padding-top:8%}
         <div class="row"><a class="btn" id="mapVenue" target="_blank" rel="noopener">Open in Google Maps</a></div>
       </div>
       <div class="reveal">
-        <iframe class="map" id="map" title="Map of Ocean Financial Centre" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <iframe class="map" id="map" title="Map of Altro Zafferano at Ocean Financial Centre" loading="lazy" referrerpolicy="no-referrer"></iframe>
         <div class="ways">
           <div class="card"><div class="ic" title="MRT"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M8 17l-1 3h10l-1-3"/><circle cx="9.5" cy="13.5" r=".9"/><circle cx="14.5" cy="13.5" r=".9"/><path d="M10 6h4"/></svg></div><div><span class="label">By MRT</span><p>Raffles Place (NS26 / EW14) links straight into Ocean Financial Centre. Take the lift to Level 43.</p></div></div>
           <div class="card"><div class="ic" title="Parking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.5L6 8h12l2 4.5V16z"/><path d="M4 16v2h3v-2M17 16v2h3v-2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/><path d="M6.8 11h10.4"/></svg></div><div><span class="label">By car</span><p>Park at Republic Plaza, 9 Raffles Place. It's about 3 minutes' walk. <a id="mapPark" target="_blank" rel="noopener">Map</a></p></div></div>
@@ -1034,6 +1040,7 @@ function rsvpStep2() {
   </form>`;
   const form = $("#form");
   form.addEventListener("change", e => {
+    e.target.closest("fieldset")?.classList.remove("miss");
     const m = e.target.name.match(/^([a-z]+)(\d+)$/);
     if (m) draft[+m[2]][m[1]] = e.target.value;
   });
@@ -1043,7 +1050,15 @@ function rsvpStep2() {
     e.preventDefault();
     const err = $("#err"); err.textContent = "";
     for (const i of who) for (const c of COURSES) {
-      if (!draft[i][c.key]) { err.textContent = `Please pick a ${c.label.toLowerCase()} for ${gs[i].name}.`; return; }
+      if (!draft[i][c.key]) {
+        err.textContent = `Please pick a ${c.label.toLowerCase()} for ${gs[i].name}.`;
+        // show the guest which course is missing, since the message sits down by the button
+        const first = form.querySelector(`input[name="${c.key}${i}"]`), set = first.closest("fieldset");
+        set.classList.remove("miss"); void set.offsetWidth; set.classList.add("miss");
+        set.scrollIntoView({ behavior: "smooth", block: "center" });
+        first.focus({ preventScroll: true });
+        return;
+      }
     }
     draftEmail = $("#email").value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draftEmail)) { err.textContent = "Please add your email so we can send you updates."; $("#email").focus(); return; }
@@ -1224,6 +1239,7 @@ function setupMusic() {
     else if (CONFIG.MUSIC !== "builtin") song.paused ? song.play().catch(() => {}) : song.pause();
   };
   btn._paint = paint;
+  if (music) { btn.hidden = false; paint(); }
 }
 function startMusic() {
   if (!CONFIG.MUSIC) return;
@@ -1231,8 +1247,10 @@ function startMusic() {
     try {
       if (!music) { music = makeMusicBox(); $("#music").hidden = false; }
       if (music.userPaused) return;
-      music.play().then(() => $("#music")._paint(), () => {});
-      $("#music")._paint();
+      // the button may not be set up yet if the seal is tapped while the invite is still loading
+      const paint = () => $("#music")._paint && $("#music")._paint();
+      music.play().then(paint, () => {});
+      paint();
     } catch (e) {}
   } else if ($("#song").src) $("#song").play().catch(() => {});
 }
@@ -1352,7 +1370,7 @@ function setupPages() {
     const i = pages.indexOf(e.target);
     $$("#dots button").forEach((d, k) => d.classList.toggle("on", k === i));
     const map = e.target.querySelector("#map");
-    if (map && !map.src) map.src = "https://maps.google.com/maps?q=" + encodeURIComponent("Ocean Financial Centre, 10 Collyer Quay, Singapore") + "&z=16&output=embed";
+    if (map && !map.src) map.src = "https://maps.google.com/maps?q=" + encodeURIComponent("Altro Zafferano, 10 Collyer Quay, Singapore") + "&z=16&output=embed";
   }), { root: scroller, threshold: .5 });
   pages.forEach(p => io.observe(p));
   document.addEventListener("keydown", e => {
