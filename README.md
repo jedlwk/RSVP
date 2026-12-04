@@ -35,7 +35,7 @@ Guests can write you a note and add photos of you both on the "Leave us a note" 
 
 ## Your photos
 
-The "A little of us" page shows a carousel of eight photos, each with its caption under it. The files are `site/assets/us-p14.jpg` and so on, where the number matches the photo's number in `photos/captions.md`. The order and captions are in the `slides` part of `index.html`. Landscape photos have the `whole` class, so phones show them uncropped. The last page flips between `us-p23a.jpg` and `us-p23b.jpg` every 3 seconds. Photos with a known date show it under the caption, set by `data-date` on each slide.
+The "A little of us" page shows a carousel of nine photos, each with its caption under it. The files are `site/assets/us-p14.jpg` and so on, where the number matches the photo's number in `photos/captions.md`. The order and captions are in the `slides` part of `index.html`. Landscape photos have the `whole` class, so phones show them uncropped. The last page flips between `us-p23a.jpg` and `us-p23b.jpg` every 3 seconds. Photos with a known date show it under the caption, set by `data-date` on each slide.
 
 To swap a photo, use a new file name, so browsers don't show the old one from their cache.
 
@@ -43,7 +43,7 @@ Pick new photos from `photos/`. Keep the full-size originals there, not in `site
 
 ## Music
 
-The invite plays Jesu, Joy of Man's Desiring on a harp, made in the browser. It starts when a guest opens the envelope, and a small music button lets them pause it. To use a recording, put it in `site/assets/` and set `MUSIC` in `index.html` to its path.
+The invite plays Jesu, Joy of Man's Desiring on a harp, made in the browser. It tries to start as soon as the invite opens. Most phones block sound until the guest taps something, so it then starts on their first tap. A small music button lets them pause it. To use a recording, put it in `site/assets/` and set `MUSIC` in `index.html` to its path.
 
 ## What guests see
 
