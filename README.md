@@ -35,7 +35,7 @@ Guests can write you a note and add photos of you both on the "Leave us a note" 
 
 ## Your photos
 
-The "A little of us" page shows a carousel of nine photos, each with its caption under it. The files are `site/assets/us-p14.jpg` and so on, where the number matches the photo's number in `photos/captions.md`. The order and captions are in the `slides` part of `index.html`. Landscape photos have the `whole` class, so phones show them uncropped. The last page uses `us-5-arch.jpg`.
+The "A little of us" page shows a carousel of eight photos, each with its caption under it. The files are `site/assets/us-p14.jpg` and so on, where the number matches the photo's number in `photos/captions.md`. The order and captions are in the `slides` part of `index.html`. Landscape photos have the `whole` class, so phones show them uncropped. The last page uses `us-p23.jpg`. Photos with a known date show it under the caption, set by `data-date` on each slide.
 
 To swap a photo, use a new file name, so browsers don't show the old one from their cache.
 
