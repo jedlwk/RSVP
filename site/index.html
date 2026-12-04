@@ -512,6 +512,8 @@ body.solem .env-card{padding-top:8%}
 .fly{position:absolute;left:0;top:0;animation:var(--path) var(--t) linear infinite;animation-delay:var(--d)}
 .fly .dir{display:block}
 .fly.back .dir{transform:scaleX(-1)}
+.fly .blossom{display:block;width:var(--w);height:var(--w);filter:drop-shadow(0 2px 3px rgba(176,100,111,.25));animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .fly img{display:block;width:var(--w);filter:var(--tint,none);animation:flap .32s ease-in-out infinite alternate;transform-origin:center}
 @keyframes flap{to{transform:scaleX(.55)}}
 @keyframes fly1{0%{transform:translate(-12vw,72vh) rotate(-8deg)}20%{transform:translate(18vw,52vh) rotate(6deg)}40%{transform:translate(38vw,64vh) rotate(-4deg)}60%{transform:translate(60vw,40vh) rotate(8deg)}80%{transform:translate(84vw,48vh) rotate(-6deg)}100%{transform:translate(112vw,26vh) rotate(4deg)}}
@@ -552,7 +554,7 @@ body.solem .env-card{padding-top:8%}
       <div class="for">for</div>
       <div class="n" id="cardName"></div>
       <div class="d">06 March 2027</div>
-      <img class="bf" src="assets/butterfly-blue.webp" alt="">
+      <img class="bf" src="assets/butterfly-blue.webp?v=4" alt="">
     </div>
     <div class="env-pocket"><svg viewBox="0 0 142 100" preserveAspectRatio="none">
       <defs>
@@ -582,8 +584,8 @@ body.solem .env-card{padding-top:8%}
 <main id="pages" hidden>
 
   <section class="page cover" data-name="Welcome">
-    <img class="flutter" src="assets/butterfly.webp" alt="" style="top:16%;right:9%">
-    <img class="flutter" src="assets/dragonfly.webp" alt="" style="top:22%;left:7%;animation-delay:-2s">
+    <img class="flutter" src="assets/butterfly.webp?v=4" alt="" style="top:16%;right:9%">
+    <img class="flutter" src="assets/dragonfly.webp?v=4" alt="" style="top:22%;left:7%;animation-delay:-2s">
     <div class="in reveal">
       <div class="label">We're getting married</div>
       <h1 class="names"><span class="n">kah ming</span><span class="amp">&amp;</span><span class="n">jed</span></h1>
@@ -596,7 +598,7 @@ body.solem .env-card{padding-top:8%}
   </section>
 
   <section class="page photos" data-name="Us">
-    <img class="flutter" src="assets/butterfly-blue.webp" alt="" style="top:8%;right:10%;width:30px;animation-delay:-2s">
+    <img class="flutter" src="assets/butterfly-blue.webp?v=4" alt="" style="top:8%;right:10%;width:30px;animation-delay:-2s">
     <div class="in reveal">
       <div class="label">A little of us</div>
       <div class="stage" id="stage">
@@ -611,7 +613,7 @@ body.solem .env-card{padding-top:8%}
 
   <section class="page" data-name="Save the date">
     <img class="spray r" src="assets/side-right.webp" alt="">
-    <img class="flutter" src="assets/butterfly-pink.webp" alt="" style="top:9%;left:10%;width:30px;animation-delay:-3s">
+    <img class="flutter" src="assets/butterfly-pink.webp?v=4" alt="" style="top:9%;left:10%;width:30px;animation-delay:-3s">
     <div class="in two">
       <div class="side reveal">
         <div class="label">Save the date</div>
@@ -671,7 +673,7 @@ body.solem .env-card{padding-top:8%}
 
   <section class="page" data-name="What to wear">
     <img class="spray l" src="assets/side-left.webp" alt="">
-    <img class="flutter" src="assets/butterfly-lilac.webp" alt="" style="bottom:14%;right:8%">
+    <img class="flutter" src="assets/butterfly-lilac.webp?v=4" alt="" style="bottom:14%;right:8%">
     <div class="in two">
       <div class="side reveal">
         <div class="label">What to wear</div>
@@ -697,7 +699,7 @@ body.solem .env-card{padding-top:8%}
 
   <section class="page" id="notes" data-name="A note for us">
     <img class="spray r" src="assets/side-right.webp" alt="">
-    <img class="flutter" src="assets/butterfly-orange.webp" alt="" style="top:8%;right:16%;width:32px;animation-delay:-1s">
+    <img class="flutter" src="assets/butterfly-orange.webp?v=4" alt="" style="top:8%;right:16%;width:32px;animation-delay:-1s">
     <div class="in two">
       <div class="side reveal">
         <div class="label">For us</div>
@@ -710,8 +712,8 @@ body.solem .env-card{padding-top:8%}
   </section>
 
   <section class="page end" data-name="See you there">
-    <img class="flutter" src="assets/butterfly-purple.webp" alt="" style="top:18%;left:12%">
-    <img class="flutter" src="assets/butterfly-blue.webp" alt="" style="top:10%;right:14%;width:30px;animation-delay:-4s">
+    <img class="flutter" src="assets/butterfly-purple.webp?v=4" alt="" style="top:18%;left:12%">
+    <img class="flutter" src="assets/butterfly-blue.webp?v=4" alt="" style="top:10%;right:14%;width:30px;animation-delay:-4s">
     <div class="in reveal">
       <figure class="arch" id="arch"><div class="flip"><img src="assets/us-p23a.jpg" alt="Our first trip engaged, in Guangzhou" loading="lazy"><img class="back" src="assets/us-p23b.jpg" alt="" aria-hidden="true" loading="lazy"></div></figure>
       <p class="bye">We can't wait to celebrate with you!</p>
@@ -1245,14 +1247,21 @@ function autoStartMusic() {
 }
 
 /* ---------- butterflies flying across the screen ---------- */
+// a five-petal cherry blossom, each petal with the little notch at its tip
+const BLOSSOM = (() => {
+  const petal = "M0 0C-6.5-3.5-8-11.5-3.6-16.2L0-13.6L3.6-16.2C8-11.5 6.5-3.5 0 0Z";
+  const petals = [0, 72, 144, 216, 288].map(r => `<path d="${petal}" transform="rotate(${r})"/>`).join("");
+  const dots = [0, 72, 144, 216, 288].map(r => `<circle cx="0" cy="-5.2" r=".9" transform="rotate(${r + 36})"/>`).join("");
+  return `<svg class="blossom" viewBox="-18 -18 36 36" aria-hidden="true"><defs><radialGradient id="bl" r=".7"><stop offset=".15" stop-color="#e98fa3"/><stop offset=".55" stop-color="#f7c3cf"/><stop offset="1" stop-color="#fde6ec"/></radialGradient></defs><g fill="url(#bl)" stroke="#e9a3b2" stroke-width=".5">${petals}</g><g fill="#d9a04a">${dots}</g><circle r="1.6" fill="#f2c96b"/></svg>`;
+})();
 function setupFlyers() {
-  // at most three in the air at once, and one is always blue
+  // at most three in the air at once: two butterflies (one always blue) and a drifting cherry blossom
   const set = [
     { path: "fly1", t: 26, d: -4, w: 34, c: "-blue" },
     { path: "fly2", t: 34, d: -20, w: 28, back: 1, c: "-pink" },
-    { path: "fly3", t: 30, d: -12, w: 30, back: 1 },
+    { path: "fly3", t: 38, d: -12, w: 26, back: 1, blossom: 1 },
   ];
-  $("#flyers").innerHTML = set.map(f => `<div class="fly${f.back ? " back" : ""}" style="--path:${f.path};--t:${f.t}s;--d:${f.d}s;--w:${f.w}px${f.tint ? `;--tint:${f.tint}` : ""}"><span class="dir"><img src="assets/butterfly${f.c || ""}.webp" alt=""></span></div>`).join("");
+  $("#flyers").innerHTML = set.map(f => `<div class="fly${f.back ? " back" : ""}" style="--path:${f.path};--t:${f.t}s;--d:${f.d}s;--w:${f.w}px${f.tint ? `;--tint:${f.tint}` : ""}"><span class="dir">${f.blossom ? BLOSSOM : `<img src="assets/butterfly${f.c || ""}.webp?v=4" alt="">`}</span></div>`).join("");
 }
 
 /* ---------- photo page: swipe on phones, with dots ---------- */
@@ -1365,7 +1374,7 @@ function burst(from, amount = 1, pace = 1) {
     const c = BLOOM[i % BLOOM.length], kind = i % 5;
     let el;
     if (kind === 0) { el = document.createElement("div"); el.innerHTML = flowerSVG(c, 22 + Math.random() * 22, i); }
-    else if (i % 15 === 4) { el = document.createElement("img"); el.src = "assets/" + ["butterfly", "butterfly-pink", "butterfly-blue", "butterfly-orange", "dragonfly", "butterfly-lilac", "butterfly-purple", "butterfly-sky"][i % 8] + ".webp"; el.style.width = (big ? 54 : 40) + "px"; }
+    else if (i % 15 === 4) { el = document.createElement("img"); el.src = "assets/" + ["butterfly", "butterfly-pink", "butterfly-blue", "butterfly-orange", "dragonfly", "butterfly-lilac", "butterfly-purple", "butterfly-sky"][i % 8] + ".webp?v=4"; el.style.width = (big ? 54 : 40) + "px"; }
     else if (invite?.solem && i % 4 === 1) { el = document.createElement("div"); el.className = "fleck"; }
     else { el = document.createElement("div"); el.className = "petal"; el.style.background = `radial-gradient(circle at 30% 30%, ${c[0]}, ${c[1]})`; el.style.width = (12 + Math.random() * 10) + "px"; el.style.height = (15 + Math.random() * 12) + "px"; }
     layer.appendChild(el);
