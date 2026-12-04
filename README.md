@@ -4,9 +4,13 @@ One page with a unique link per invite. Replies go to a private Google Sheet, an
 
 ## Files
 
-- `site/index.html` is the invitation page. Open it on its own to preview with sample guests.
-- `apps-script/Code.gs` is the backend. It runs inside the Google Sheet.
-- `guests-template.csv` shows the guest list columns.
+- `site/` is what gets published. `site/index.html` is the invitation page, and `site/assets/` holds its images.
+- `apps-script/Code.gs` is the backend. It runs inside the Google Sheet. `apps-script/guests-template.csv` shows the guest list columns.
+- `archive/designs/` has the three early design drafts. They aren't published.
+- `private/` holds the real guest lists. Git ignores it, so it never goes online.
+- `photos/` holds our own photos and `photos/captions.md`. Git ignores it too. The original iPhone files are in `photos/originals/` and the live photo clips are in `photos/live/`.
+
+The local preview pages `site/phone.html` and `site/music-options.html` are also ignored.
 
 ## Set it up
 
@@ -31,11 +35,13 @@ Guests can write you a note and add photos of you both on the "Leave us a note" 
 
 ## Your photos
 
-The "A little of us" page, right after the cover, shows four photos: `site/assets/us-1.jpg` to `us-4.jpg`. Portrait photos work best. Swap a file to change a photo, keeping the same name.
+The "A little of us" page shows a carousel of four photos: `us-1.jpg`, `us-2.jpg`, `us-4.jpg` and `us-5.jpg` in `site/assets/`. Laptops get `us-1-pair.jpg` in place of `us-1.jpg`. The last page uses `us-5-arch.jpg`. To swap a photo, keep the file name and raise the `?v=` number after it in `index.html`, so browsers fetch the new one.
+
+Pick new photos from `photos/`. Keep the full-size originals there, not in `site/`, since everything in `site/` is public.
 
 ## Music
 
-Put your song in `site/assets/music.mp3`. It starts when a guest opens the envelope, and a small music button lets them pause it. If the file isn't there, the button stays hidden.
+The invite plays Jesu, Joy of Man's Desiring on a harp, made in the browser. It starts when a guest opens the envelope, and a small music button lets them pause it. To use a recording, put it in `site/assets/` and set `MUSIC` in `index.html` to its path.
 
 ## What guests see
 
