@@ -63,4 +63,3 @@ Replies can change until 06 January 2027, 11.59pm Singapore time. After that the
 ## Still to do
 
 - Add the itinerary to `ITINERARY` in `index.html`.
-- Add a WhatsApp preview image (`og:image`).
