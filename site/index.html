@@ -319,8 +319,12 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 
 .end{padding-bottom:0}
 .end > .in{margin:auto auto 0}
-.arch{position:relative;width:220px;aspect-ratio:9/8;margin:0 auto 22px}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:999px 999px 18px 18px;display:block;box-shadow:0 22px 40px -26px rgba(61,50,54,.6)}
+.arch{position:relative;width:220px;aspect-ratio:9/8;margin:0 auto 22px;perspective:900px}
+.arch .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
+.arch.flipped .flip{transform:rotateY(180deg)}
+.arch img{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:999px 999px 18px 18px;display:block;box-shadow:0 22px 40px -26px rgba(61,50,54,.6)}
+.arch img.back{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.arch .flip{transition:none}}
 .arch::before{content:"";position:absolute;inset:-8px;border:1px solid var(--gold-soft);border-radius:999px 999px 24px 24px;pointer-events:none}
 .bye{font-style:italic;font-size:var(--t-lead);margin:0}
 .love{font:400 13px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:16px}
@@ -596,7 +600,7 @@ body.solem .env-card{padding-top:8%}
     <div class="in reveal">
       <div class="label">A little of us</div>
       <div class="stage" id="stage">
-        <div class="slides"><figure class="slide on" data-date="" data-cap="Our first ever picture together... before any love blossomed"><img class="bg" src="assets/us-p14.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-p14.jpg" alt="Our first ever picture together... before any love blossomed"></figure><figure class="slide whole" data-date="16 September 2021" data-cap="Our first proper date night"><img class="bg" src="assets/us-p01.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p01.jpg" alt="Our first proper date night" loading="lazy"></figure><figure class="slide" data-date="" data-cap="Photoshoot before he left for the US"><img class="bg" src="assets/us-p15.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p15.jpg" alt="Photoshoot before he left for the US" loading="lazy"></figure><figure class="slide whole" data-date="16 June 2022" data-cap="The 2nd of 4 confession letters, at Monterey Beach, CA"><img class="bg" src="assets/us-p04.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p04.jpg" alt="The 2nd of 4 confession letters, at Monterey Beach, CA" loading="lazy"></figure><figure class="slide" data-date="" data-cap="Birthplace of our romance (he liked her first, but she fell in love first)"><img class="bg" src="assets/us-p21.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p21.jpg" alt="Birthplace of our romance (he liked her first, but she fell in love first)" loading="lazy"></figure><figure class="slide" data-date="" data-cap="The iconic beach huts in Melbourne"><img class="bg" src="assets/us-p16.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p16.jpg" alt="The iconic beach huts in Melbourne" loading="lazy"></figure><figure class="slide" data-date="26 December 2024" data-cap="Lavender farm in Adelaide"><img class="bg" src="assets/us-p07.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p07.jpg" alt="Lavender farm in Adelaide" loading="lazy"></figure><figure class="slide whole" data-date="29 December 2024" data-cap="On 1 knee for 5 seconds before she snatched the ring from me"><img class="bg" src="assets/us-p09.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p09.jpg" alt="On 1 knee for 5 seconds before she snatched the ring from me" loading="lazy"></figure></div>
+        <div class="slides"><figure class="slide on" data-date="2 October 2020" data-cap="Our first ever picture together... before any love blossomed"><img class="bg" src="assets/us-p14.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-p14.jpg" alt="Our first ever picture together... before any love blossomed"></figure><figure class="slide whole" data-date="16 September 2021" data-cap="Our first proper date night"><img class="bg" src="assets/us-p01.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p01.jpg" alt="Our first proper date night" loading="lazy"></figure><figure class="slide" data-date="October 2021" data-cap="Photoshoot before he left for the US"><img class="bg" src="assets/us-p15.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p15.jpg" alt="Photoshoot before he left for the US" loading="lazy"></figure><figure class="slide whole" data-date="16 June 2022" data-cap="The 2nd of 4 confession letters, at Monterey Beach, CA"><img class="bg" src="assets/us-p04.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p04.jpg" alt="The 2nd of 4 confession letters, at Monterey Beach, CA" loading="lazy"></figure><figure class="slide" data-date="14 July 2023" data-cap="Birthplace of our romance (he liked her first, but she fell in love first)"><img class="bg" src="assets/us-p21.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p21.jpg" alt="Birthplace of our romance (he liked her first, but she fell in love first)" loading="lazy"></figure><figure class="slide" data-date="25 December" data-cap="The iconic beach huts in Melbourne"><img class="bg" src="assets/us-p16.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p16.jpg" alt="The iconic beach huts in Melbourne" loading="lazy"></figure><figure class="slide" data-date="26 December 2024" data-cap="Lavender farm in Adelaide"><img class="bg" src="assets/us-p07.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p07.jpg" alt="Lavender farm in Adelaide" loading="lazy"></figure><figure class="slide whole" data-date="29 December 2024" data-cap="On 1 knee for 5 seconds before she snatched the ring from me"><img class="bg" src="assets/us-p09.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p09.jpg" alt="On 1 knee for 5 seconds before she snatched the ring from me" loading="lazy"></figure></div>
         <button type="button" class="nav prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="nav next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
@@ -709,7 +713,7 @@ body.solem .env-card{padding-top:8%}
     <img class="flutter" src="assets/butterfly-purple.webp" alt="" style="top:18%;left:12%">
     <img class="flutter" src="assets/butterfly-blue.webp" alt="" style="top:10%;right:14%;width:30px;animation-delay:-4s">
     <div class="in reveal">
-      <figure class="arch"><img src="assets/us-p23.jpg" alt="Our first trip engaged, in Guangzhou" loading="lazy"></figure>
+      <figure class="arch" id="arch"><div class="flip"><img src="assets/us-p23a.jpg" alt="Our first trip engaged, in Guangzhou" loading="lazy"><img class="back" src="assets/us-p23b.jpg" alt="" aria-hidden="true" loading="lazy"></div></figure>
       <p class="bye">We can't wait to celebrate with you.</p>
       <div class="love">with love,</div>
       <h2 class="sign">kah ming <span>&amp;</span> jed</h2>
@@ -1440,6 +1444,9 @@ function phoneFrame() {
   setupMusic();
   setupFlyers();
   setupGallery();
+  // the last page photo turns between its two halves every 3 seconds
+  const arch = $("#arch");
+  if (arch) setInterval(() => { if (!document.hidden) arch.classList.toggle("flipped"); }, 3000);
   const env = $("#envelope"), wrap = $("#envWrap");
   env.hidden = false; wrap.focus({ preventScroll: true });
   env.addEventListener("click", openEnvelope);
