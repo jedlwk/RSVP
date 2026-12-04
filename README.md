@@ -35,7 +35,9 @@ Guests can write you a note and add photos of you both on the "Leave us a note" 
 
 ## Your photos
 
-The "A little of us" page shows a carousel of four photos: `us-1.jpg`, `us-2.jpg`, `us-4.jpg` and `us-5.jpg` in `site/assets/`. Laptops get `us-1-pair.jpg` in place of `us-1.jpg`. The last page uses `us-5-arch.jpg`. To swap a photo, keep the file name and raise the `?v=` number after it in `index.html`, so browsers fetch the new one.
+The "A little of us" page shows a carousel of nine photos, each with its caption under it. The files are `site/assets/us-p14.jpg` and so on, where the number matches the photo's number in `photos/captions.md`. The order and captions are in the `slides` part of `index.html`. Landscape photos have the `whole` class, so phones show them uncropped. The last page uses `us-5-arch.jpg`.
+
+To swap a photo, use a new file name, so browsers don't show the old one from their cache.
 
 Pick new photos from `photos/`. Keep the full-size originals there, not in `site/`, since everything in `site/` is public.
 

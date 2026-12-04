@@ -249,9 +249,17 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .strip button{width:54px;height:54px;padding:0;border-radius:14px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;opacity:.55;transition:opacity .3s,border-color .3s,transform .3s}
 .strip button img{width:100%;height:100%;object-fit:cover;display:block}
 .strip button.on{opacity:1;border-color:var(--accent);transform:translateY(-2px)}
+.pcap{font-style:italic;font-size:var(--t-body);line-height:1.35;max-width:520px;min-height:2.7em;margin:14px auto 0;padding:0 8px;transition:opacity .4s}
+.pcap.fade{opacity:0}
+@media (max-width:899px){
+  .strip{gap:7px;margin-top:10px}
+  .strip button{width:7px;height:7px;border:0;border-radius:4px;background:var(--gold-soft);opacity:1;transition:width .3s,background .3s}
+  .strip button img{display:none}
+  .strip button.on{width:20px;background:var(--accent);transform:none}
+}
 @media (min-width:900px){
   .photos > .in{max-width:1000px}
-  .stage{width:min(1100px,100%);height:min(57vh,640px);max-height:none;margin:22px auto 0;aspect-ratio:auto}
+  .stage{width:min(1100px,100%);height:min(49vh,580px);max-height:none;margin:22px auto 0;aspect-ratio:auto}
   .photos .slide{--w:66%}
   .slides{overflow:visible}
   .nav.prev{left:4px}.nav.next{right:4px}
@@ -259,7 +267,8 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
   .stage .sp.l{left:-46px;bottom:-26px}
   .stage .sp.r{right:-40px;top:-30px}
   .nav{display:flex}
-  .strip button{width:70px;height:70px}
+  .strip button{width:56px;height:56px}
+  .pcap{max-width:760px;min-height:1.5em}
 }
 .linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mail-edit{display:block;text-align:left;margin:4px 0 14px}
@@ -584,11 +593,12 @@ body.solem .env-card{padding-top:8%}
     <div class="in reveal">
       <div class="label">A little of us</div>
       <div class="stage" id="stage">
-        <div class="slides"><figure class="slide on whole"><picture><source media="(min-width:900px)" srcset="assets/us-1-pair.jpg?v=3"><img class="bg" src="assets/us-1.jpg?v=3" alt="" aria-hidden="true"></picture><picture><source media="(min-width:900px)" srcset="assets/us-1-pair.jpg?v=3"><img class="ph" src="assets/us-1.jpg?v=3" alt="kah ming and jed, photo 1 of 4"></picture></figure><figure class="slide"><img class="bg" src="assets/us-2.jpg?v=3" alt="" aria-hidden="true"><img class="ph" src="assets/us-2.jpg?v=3" alt="kah ming and jed, photo 2 of 4" loading="lazy"></figure><figure class="slide whole"><picture><img class="bg" src="assets/us-4.jpg?v=3" alt="" aria-hidden="true"></picture><picture><img class="ph" src="assets/us-4.jpg?v=3" alt="kah ming and jed, photo 3 of 4" loading="lazy"></picture></figure><figure class="slide"><img class="bg" src="assets/us-5.jpg?v=3" alt="" aria-hidden="true"><img class="ph" src="assets/us-5.jpg?v=3" alt="kah ming and jed, photo 4 of 4" loading="lazy"></figure></div>
+        <div class="slides"><figure class="slide on" data-cap="Our first ever picture together... before any love blossomed"><img class="bg" src="assets/us-p14.jpg" alt="" aria-hidden="true"><img class="ph" src="assets/us-p14.jpg" alt="Our first ever picture together... before any love blossomed"></figure><figure class="slide whole" data-cap="Our first proper date night"><img class="bg" src="assets/us-p01.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p01.jpg" alt="Our first proper date night" loading="lazy"></figure><figure class="slide" data-cap="Photoshoot before he left for the US"><img class="bg" src="assets/us-p15.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p15.jpg" alt="Photoshoot before he left for the US" loading="lazy"></figure><figure class="slide whole" data-cap="The 2nd of 4 confession letters, at Monterey Beach, CA"><img class="bg" src="assets/us-p04.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p04.jpg" alt="The 2nd of 4 confession letters, at Monterey Beach, CA" loading="lazy"></figure><figure class="slide" data-cap="Birthplace of our romance (he liked her first, but she fell in love first)"><img class="bg" src="assets/us-p21.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p21.jpg" alt="Birthplace of our romance (he liked her first, but she fell in love first)" loading="lazy"></figure><figure class="slide" data-cap="The iconic beach huts in Melbourne"><img class="bg" src="assets/us-p16.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p16.jpg" alt="The iconic beach huts in Melbourne" loading="lazy"></figure><figure class="slide" data-cap="Lavender farm in Adelaide"><img class="bg" src="assets/us-p07.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p07.jpg" alt="Lavender farm in Adelaide" loading="lazy"></figure><figure class="slide whole" data-cap="On 1 knee for 5 seconds before she snatched the ring from me"><img class="bg" src="assets/us-p09.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p09.jpg" alt="On 1 knee for 5 seconds before she snatched the ring from me" loading="lazy"></figure><figure class="slide whole" data-cap="Our first trip engaged, in Guangzhou!"><img class="bg" src="assets/us-p23.jpg" alt="" aria-hidden="true" loading="lazy"><img class="ph" src="assets/us-p23.jpg" alt="Our first trip engaged, in Guangzhou!" loading="lazy"></figure></div>
         <button type="button" class="nav prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="nav next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="strip" id="strip"><button type="button" class="on" aria-label="Show photo 1"><img src="assets/us-1.jpg?v=3" alt=""></button><button type="button" class="" aria-label="Show photo 2"><img src="assets/us-2.jpg?v=3" alt=""></button><button type="button" class="" aria-label="Show photo 3"><img src="assets/us-4.jpg?v=3" alt=""></button><button type="button" class="" aria-label="Show photo 4"><img src="assets/us-5.jpg?v=3" alt=""></button></div>
+      <p class="pcap" id="pcap" aria-live="polite">Our first ever picture together... before any love blossomed</p>
+      <div class="strip" id="strip"><button type="button" class="on" aria-label="Show photo 1 of 9"><img src="assets/us-p14.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Show photo 2 of 9"><img src="assets/us-p01.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Show photo 3 of 9"><img src="assets/us-p15.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Show photo 4 of 9"><img src="assets/us-p04.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Show photo 5 of 9"><img src="assets/us-p21.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Show photo 6 of 9"><img src="assets/us-p16.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Show photo 7 of 9"><img src="assets/us-p07.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Show photo 8 of 9"><img src="assets/us-p09.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Show photo 9 of 9"><img src="assets/us-p23.jpg" alt="" loading="lazy"></button></div>
     </div>
   </section>
 
@@ -1237,6 +1247,11 @@ function setupGallery() {
       el.classList.toggle("side", Math.abs(off) === 1);
     });
     thumbs.forEach((el, k) => el.classList.toggle("on", k === at));
+    const cap = $("#pcap"), text = slides[at].dataset.cap || "";
+    if (cap && cap.textContent !== text) {
+      cap.classList.add("fade");
+      setTimeout(() => { cap.textContent = text; cap.classList.remove("fade"); }, 250);
+    }
   };
   // turns slowly on its own while the page is on screen; any tap restarts the clock
   const play = () => { clearInterval(timer); if (seen) timer = setInterval(() => show(at + 1), 5500); };
