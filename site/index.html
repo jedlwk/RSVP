@@ -25,7 +25,7 @@
   --t-small:16px; --t-body:18px; --t-lead:22px; --t-title:28px; --t-note:14px;
   --paper:#faf6ef; --paper-2:#f1eadf; --ink:#3e3335; --soft:#7b6e6f; --line:#e6dacb;
   --accent:#b0646f; --accent-soft:#f5e4e4; --gold:#b39058; --gold-soft:#e6d5b5;
-  --serif:"Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif; --sans:"Jost", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif; --script:"Pinyon Script", cursive;
+  --serif:"Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif; --sans:"Jost", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; --script:"Pinyon Script", cursive;
 }
 body[data-theme="m"]{ --accent:#6d8466; --accent-soft:#e4ebdf; }
 body[data-theme="mixed"]{ --accent:#a0707a; --accent-soft:#f2e6e6; }
@@ -575,6 +575,15 @@ html[lang^=zh]{font-synthesis:none}
 html[lang^=zh] .label,html[lang^=zh] .env-hint,html[lang^=zh] .down span,html[lang^=zh] .when,html[lang^=zh] .love,html[lang^=zh] .pcap span,html[lang^=zh] .dateline span,html[lang^=zh] .count span,html[lang^=zh] .prog span,html[lang^=zh] .solem-tag,html[lang^=zh] .pill,html[lang^=zh] .tag,html[lang^=zh] .toplink{letter-spacing:.12em}
 html[lang^=zh] .env-card .n,html[lang^=zh] .env-head div,html[lang^=zh] .confirm h3{word-break:keep-all;overflow-wrap:break-word}
 html[lang^=zh] .dear{font-size:calc(var(--t-lead) - 3px)}
+/* numbers sit on the line next to Chinese characters, not dipping like old-style figures */
+html[lang^=zh] body{font-variant-numeric:lining-nums}
+/* the script font has no Chinese, so the cheer uses the serif */
+html[lang^=zh] .yay{font:500 clamp(54px,15vw,86px)/1.1 var(--serif);letter-spacing:.04em}
+html[lang^=zh] .prog b{white-space:nowrap;font-size:28px;font-weight:400}
+html[lang^=zh] .env-head small,html[lang^=zh] .where,html[lang^=zh] .year{letter-spacing:.14em}
+html[lang^=zh] .cheer small{letter-spacing:.12em}
+/* Chinese has no italics, so mostly-Chinese lines stand upright and their numbers match; the names stay in italic */
+html[lang^=zh] :is(h2:not(.sign), .dear, .bigdate .r b, .pcap p, .bye, .confirm h3, .guest h3, .menu-head, .who-top b, .cheer p, #envName, .env-card .n, .note-form textarea){font-style:normal}
 @media (min-width:900px){html[lang^=zh] h2:not(.sign){font-size:52px}}
 html[lang^=zh] .env-card .n{font-size:clamp(24px,7vw,40px)}
 .choice span:has(small){flex-direction:column;gap:1px;line-height:1.25;word-break:keep-all}
@@ -868,7 +877,7 @@ const dish = o => LANG === "zh" && DISH_ZH[o] ? `${DISH_ZH[o]}<small>${esc(o)}</
 function loadZhFont() {
   if ($("#zhfont")) return;
   const l = document.createElement("link");
-  l.id = "zhfont"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&display=swap";
+  l.id = "zhfont"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&display=swap";
   document.head.appendChild(l);
 }
 // swap every element that has a Chinese version; {您} becomes 您 for one guest or 你们 for more
