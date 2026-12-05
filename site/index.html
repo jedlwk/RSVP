@@ -580,7 +580,7 @@ html[lang^=zh]{--serif:"Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; 
 @media (min-width:900px){html[lang^=zh]{--t-small:19px; --t-body:21px; --t-lead:26px; --t-title:33px}}
 html[lang^=zh] :is(.names, .names .n, .sign, .latin, .bigdate .d, .dateline b, .count b, .seal){font-family:"Cormorant Garamond", Georgia, serif}
 /* punctuation: half-width where two marks meet, and tighter in names and headings */
-html[lang^=zh] body{font-feature-settings:"chws"; text-spacing-trim:normal}
+html[lang^=zh] body{font-feature-settings:"palt"}
 html[lang^=zh] :is(#notes .muted, h2, h3, .menu-head, #envName, .env-card .n, .confirm h3, .yay, .label, .pill, .tag, .env-hint, .env-head small, .where, .down span, .when, .love, .pcap span, .solem-tag, .toplink, .btn, .opts span, .hint){font-feature-settings:"palt"}
 html[lang^=zh] p, html[lang^=zh] .lead, html[lang^=zh] .dear{line-height:1.75}
 html[lang^=zh] h2:not(.latin){line-height:1.25}
@@ -705,7 +705,7 @@ html[lang^=zh] .env-card .n{font-size:clamp(24px,7vw,40px)}
       <div class="side reveal">
         <span data-zh="特别邀请" class="pill">Just for you</span>
         <h2 data-zh="我们的证婚仪式">Our solemnisation</h2>
-        <p data-zh="午饭前，我们会先举行证婚仪式。这是一个温馨的小仪式，只请我们最亲的人，很希望{您}能来！">Before lunch, we'll make it official. It's an intimate ceremony with the people who are very special to us, and we'd love for you to be there!</p>
+        <p data-zh="午饭前，我们会先举行证婚仪式。这么重要的一刻，最想有家人陪在身边。有{您}在，才最圆满！">Before lunch, we'll make it official. It's an intimate ceremony with the people who are very special to us, and we'd love for you to be there!</p>
         <div class="rings" aria-hidden="true"><svg viewBox="0 0 80 44"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa6"/><stop offset=".45" stop-color="#c9a15a"/><stop offset=".7" stop-color="#e8cf8f"/><stop offset="1" stop-color="#a8823f"/></linearGradient><clipPath id="rc"><rect x="30" y="0" width="20" height="22"/></clipPath></defs><g transform="translate(48 22) rotate(14)"><path fill-rule="evenodd" fill="url(#rg)" stroke="#a8823f" stroke-width=".5" d="M-13 0a13 16 0 1 0 26 0a13 16 0 1 0-26 0zM-9.6 0a9.6 12.6 0 1 0 19.2 0a9.6 12.6 0 1 0-19.2 0z"/><ellipse rx="11.3" ry="14.3" fill="none" stroke="#fff6dc" stroke-opacity=".7" stroke-width=".7"/></g><g transform="translate(32 22) rotate(-14)"><path fill-rule="evenodd" fill="url(#rg)" stroke="#a8823f" stroke-width=".5" d="M-13 0a13 16 0 1 0 26 0a13 16 0 1 0-26 0zM-9.6 0a9.6 12.6 0 1 0 19.2 0a9.6 12.6 0 1 0-19.2 0z"/><ellipse rx="11.3" ry="14.3" fill="none" stroke="#fff6dc" stroke-opacity=".7" stroke-width=".7"/></g><g clip-path="url(#rc)"><g transform="translate(48 22) rotate(14)"><path fill-rule="evenodd" fill="url(#rg)" stroke="#a8823f" stroke-width=".5" d="M-13 0a13 16 0 1 0 26 0a13 16 0 1 0-26 0zM-9.6 0a9.6 12.6 0 1 0 19.2 0a9.6 12.6 0 1 0-19.2 0z"/><ellipse rx="11.3" ry="14.3" fill="none" stroke="#fff6dc" stroke-opacity=".7" stroke-width=".7"/></g></g></svg></div>
       </div>
       <div class="reveal">
@@ -878,7 +878,7 @@ const youZ = () => invite && invite.guests.length > 1 ? "你们" : "您";
 function joinNames(list, word) {
   if (list.length < 2) return list.join("");
   const last = list[list.length - 1], rest = list.slice(0, -1);
-  if (LANG === "zh" && list.some(hasCJK)) return rest.join("、") + "和" + last;
+  if (LANG === "zh" && list.some(hasCJK)) return list.length === 2 ? rest[0] + "和" + last : list.join("、");
   if (list.length === 2) return list.join(word ? ` ${word} ` : " & ");
   return rest.join(", ") + (word ? ` ${word} ` : " & ") + last;
 }
