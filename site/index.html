@@ -705,7 +705,7 @@ html[lang^=zh] .env-card .n{font-size:clamp(24px,7vw,40px)}
       <div class="side reveal">
         <span data-zh="特别邀请" class="pill">Just for you</span>
         <h2 data-zh="我们的证婚仪式">Our solemnisation</h2>
-        <p data-zh="午饭前，我们会先举行证婚仪式。这么重要的一刻，最想有家人陪在身边。有{您}在，才最圆满！">Before lunch, we'll make it official. It's an intimate ceremony with the people who are very special to us, and we'd love for you to be there!</p>
+        <p id="solemText"></p>
         <div class="rings" aria-hidden="true"><svg viewBox="0 0 80 44"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa6"/><stop offset=".45" stop-color="#c9a15a"/><stop offset=".7" stop-color="#e8cf8f"/><stop offset="1" stop-color="#a8823f"/></linearGradient><clipPath id="rc"><rect x="30" y="0" width="20" height="22"/></clipPath></defs><g transform="translate(48 22) rotate(14)"><path fill-rule="evenodd" fill="url(#rg)" stroke="#a8823f" stroke-width=".5" d="M-13 0a13 16 0 1 0 26 0a13 16 0 1 0-26 0zM-9.6 0a9.6 12.6 0 1 0 19.2 0a9.6 12.6 0 1 0-19.2 0z"/><ellipse rx="11.3" ry="14.3" fill="none" stroke="#fff6dc" stroke-opacity=".7" stroke-width=".7"/></g><g transform="translate(32 22) rotate(-14)"><path fill-rule="evenodd" fill="url(#rg)" stroke="#a8823f" stroke-width=".5" d="M-13 0a13 16 0 1 0 26 0a13 16 0 1 0-26 0zM-9.6 0a9.6 12.6 0 1 0 19.2 0a9.6 12.6 0 1 0-19.2 0z"/><ellipse rx="11.3" ry="14.3" fill="none" stroke="#fff6dc" stroke-opacity=".7" stroke-width=".7"/></g><g clip-path="url(#rc)"><g transform="translate(48 22) rotate(14)"><path fill-rule="evenodd" fill="url(#rg)" stroke="#a8823f" stroke-width=".5" d="M-13 0a13 16 0 1 0 26 0a13 16 0 1 0-26 0zM-9.6 0a9.6 12.6 0 1 0 19.2 0a9.6 12.6 0 1 0-19.2 0z"/><ellipse rx="11.3" ry="14.3" fill="none" stroke="#fff6dc" stroke-opacity=".7" stroke-width=".7"/></g></g></svg></div>
       </div>
       <div class="reveal">
@@ -837,6 +837,7 @@ const DEMO = {
   "demo-m":     { guests: [{ name: "Daniel", gender: "M" }], solem: false },
   "demo-pair":  { guests: [{ name: "Wei Ling", gender: "F" }, { name: "Marcus", gender: "M" }], solem: false },
   "demo-solem": { guests: [{ name: "Auntie May", gender: "F" }, { name: "Uncle Tan", gender: "M" }], solem: true },
+  "demo-kfam": { guests: [{ name: "Grandma", gender: "F" }, { name: "Auntie", gender: "F" }, { name: "Uncle", gender: "M" }], solem: true, family: true },
   "demo-family": { guests: [{ name: "Dad / 爸", gender: "M" }, { name: "Mum / 老妈", gender: "F" }, { name: "Joyce / 文亿", gender: "F" }], solem: true, zh: true, lang: "zh" },
 };
 
@@ -954,6 +955,10 @@ function renderText() {
   $("#dear").textContent = solem
     ? T(`Dear ${all}, we'd be so honoured to have you with us as we make it official.`, `亲爱的${all}，我们要正式结为夫妻了，很希望${you}来见证这个特别的时刻！`)
     : T(`Dear ${all}, we'd love for you to celebrate with us over lunch.`, `亲爱的${all}，请${you}来和我们一起吃午饭、一起庆祝！`);
+  // family hear it as family; friends hear it as a small circle of close people
+  put("#solemText", invite.family || invite.zh
+    ? T("Before lunch, we'll make it official. It's a big moment, and we want our family right there with us. It wouldn't be the same without you!", `午饭前，我们会先举行证婚仪式。这么重要的一刻，最想有家人陪在身边。有${you}在，才最圆满！`)
+    : T("Before lunch, we'll make it official. It's an intimate ceremony with the people who are very special to us, and we'd love for you to be there!", `午饭前，我们会先举行证婚仪式。这是一个温馨的小仪式，只请我们最亲近的人，很希望${you}能来！`));
   $("#tStart").textContent = solem ? T("10.30am", "上午10:30") : T("11.30am", "上午11:30");
   $("#startLine").textContent = solem
     ? T("We hope to have you here at 10.30am for our solemnisation. Lunch follows after, with other guests arriving from 11.30am.", `请${you}上午10:30前到。证婚仪式后，大家一起吃午饭。`)

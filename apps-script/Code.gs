@@ -20,7 +20,7 @@ const NOTES = 'Notes';
 // Guests columns. The code finds each one by its header, so the order can change.
 // A name can hold English and Chinese, like "Mum / 老妈". The invite shows the Chinese part in Chinese.
 const GUEST_HEADERS = ['Token', 'Guest 1', 'Gender 1 (F/M)', 'Guest 2', 'Gender 2 (F/M)', 'Guest 3', 'Gender 3 (F/M)',
-  'Solemnisation (Y/N)', 'Chinese option (Y/N)', 'Start in Chinese (Y/N)', 'Link'];
+  'Solemnisation (Y/N)', 'Chinese option (Y/N)', 'Start in Chinese (Y/N)', 'Family (Y/N)', 'Link'];
 
 /** Adds a menu to the sheet. */
 function onOpen() {
@@ -58,7 +58,7 @@ function guestCols_(header) {
   const at = re => header.findIndex(h => re.test(String(h).trim()));
   return {
     token: at(/^token/i), link: at(/^link/i), solem: at(/^solem/i),
-    zh: at(/^chinese/i), zhFirst: at(/^start in chinese/i),
+    zh: at(/^chinese/i), zhFirst: at(/^start in chinese/i), family: at(/^family/i),
     guests: [1, 2, 3].map(n => ({ name: at(new RegExp('^guest ' + n + '\\b', 'i')), gender: at(new RegExp('^gender ' + n + '\\b', 'i')) }))
       .filter(c => c.name >= 0),
   };
@@ -117,6 +117,7 @@ function findInvite_(token) {
     return {
       guests: guestsIn_(r, c),
       solem: c.solem >= 0 && yes_(r[c.solem]),
+      family: zh || (c.family >= 0 && yes_(r[c.family])),
       zh: zh,
       lang: zh && c.zhFirst >= 0 && yes_(r[c.zhFirst]) ? 'zh' : 'en',
     };
