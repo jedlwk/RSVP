@@ -17,6 +17,10 @@ const RESPONSES = 'Responses';
 const HISTORY = 'History';
 const SUMMARY = 'Summary';
 const NOTES = 'Notes';
+// Guests columns. The code finds each one by its header, so the order can change.
+// A name can hold English and Chinese, like "Mum / 老妈". The invite shows the Chinese part in Chinese.
+const GUEST_HEADERS = ['Token', 'Guest 1', 'Gender 1 (F/M)', 'Guest 2', 'Gender 2 (F/M)', 'Guest 3', 'Gender 3 (F/M)',
+  'Solemnisation (Y/N)', 'Chinese option (Y/N)', 'Start in Chinese (Y/N)', 'Link'];
 
 /** Adds a menu to the sheet. */
 function onOpen() {
@@ -36,7 +40,12 @@ function setup() {
     sh.getRange(1, 1, 1, headers.length).setFontWeight('bold');
     return sh;
   };
-  make(GUESTS, ['Token', 'Guest 1', 'Gender 1 (F/M)', 'Guest 2', 'Gender 2 (F/M)', 'Solemnisation (Y/N)', 'Link']);
+  const guests = make(GUESTS, GUEST_HEADERS);
+  // an older Guests tab gets any missing columns added at the end
+  const have = guests.getRange(1, 1, 1, Math.max(guests.getLastColumn(), 1)).getValues()[0].map(h => String(h).trim().toLowerCase());
+  GUEST_HEADERS.forEach(h => {
+    if (have.indexOf(h.toLowerCase()) < 0) { have.push(h.toLowerCase()); guests.getRange(1, have.length).setValue(h).setFontWeight('bold'); }
+  });
   make(RESPONSES, ['Token', 'Guest', 'Attending', 'Starter', 'Pasta', 'Main', 'Dessert', 'Message', 'First reply', 'Last updated', 'Times changed', 'Email']);
   make(HISTORY, ['When', 'Token', 'Invite', 'Change']);
   make(NOTES, ['When', 'Token', 'From', 'Note', 'Photos']);
@@ -44,10 +53,29 @@ function setup() {
   make(SUMMARY, ['Item', 'Count']);
 }
 
+/** Finds each Guests column by its header. */
+function guestCols_(header) {
+  const at = re => header.findIndex(h => re.test(String(h).trim()));
+  return {
+    token: at(/^token/i), link: at(/^link/i), solem: at(/^solem/i),
+    zh: at(/^chinese/i), zhFirst: at(/^start in chinese/i),
+    guests: [1, 2, 3].map(n => ({ name: at(new RegExp('^guest ' + n + '\\b', 'i')), gender: at(new RegExp('^gender ' + n + '\\b', 'i')) }))
+      .filter(c => c.name >= 0),
+  };
+}
+const yes_ = v => /^y/i.test(String(v || '').trim());
+function guestsIn_(r, c) {
+  return c.guests.map(g => ({
+    name: String(r[g.name] || '').trim(),
+    gender: g.gender >= 0 && String(r[g.gender]).trim().toUpperCase() === 'M' ? 'M' : 'F',
+  })).filter(g => g.name);
+}
+
 /** Makes a link code like weiling-marcus-k3x9: the names, then a random end so links can't be guessed. */
-function makeToken_(row, used) {
-  const slug = n => String(n || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
-  const names = [row[1], row[3]].map(slug).filter(Boolean).join('-') || 'invite';
+function makeToken_(guests, used) {
+  // English part only, so "Mum / 老妈" becomes "mum"
+  const slug = n => String(n || '').split(/\s+\/\s+/)[0].toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+  const names = guests.map(g => slug(g.name)).filter(Boolean).join('-') || 'invite';
   const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
   let t;
   do {
@@ -63,27 +91,35 @@ function makeToken_(row, used) {
 function makeLinks() {
   const sh = SpreadsheetApp.getActive().getSheetByName(GUESTS);
   const rows = sh.getDataRange().getValues();
-  const used = new Set(rows.slice(1).map(r => String(r[0])).filter(Boolean));
+  const c = guestCols_(rows[0]);
+  const used = new Set(rows.slice(1).map(r => String(r[c.token])).filter(Boolean));
   for (let i = 1; i < rows.length; i++) {
-    if (!rows[i][1]) continue;
-    let t = rows[i][0];
+    const guests = guestsIn_(rows[i], c);
+    if (!guests.length) continue;
+    let t = rows[i][c.token];
     if (!t) {
-      t = makeToken_(rows[i], used);
-      sh.getRange(i + 1, 1).setValue(t);
+      t = makeToken_(guests, used);
+      sh.getRange(i + 1, c.token + 1).setValue(t);
     }
-    sh.getRange(i + 1, 7).setValue(SITE_URL + '/#' + t);
+    if (c.link >= 0) sh.getRange(i + 1, c.link + 1).setValue(SITE_URL + '/#' + t);
   }
 }
 
 function findInvite_(token) {
   if (!token) return null;
   const rows = SpreadsheetApp.getActive().getSheetByName(GUESTS).getDataRange().getValues();
+  const c = guestCols_(rows[0]);
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
-    if (String(r[0]) !== String(token)) continue;
-    const guests = [{ name: String(r[1]).trim(), gender: String(r[2]).trim().toUpperCase() === 'M' ? 'M' : 'F' }];
-    if (String(r[3]).trim()) guests.push({ name: String(r[3]).trim(), gender: String(r[4]).trim().toUpperCase() === 'M' ? 'M' : 'F' });
-    return { guests: guests, solem: /^y/i.test(String(r[5])) };
+    if (String(r[c.token]) !== String(token)) continue;
+    // only family rows get the Chinese option; some of them open in Chinese
+    const zh = c.zh >= 0 && yes_(r[c.zh]);
+    return {
+      guests: guestsIn_(r, c),
+      solem: c.solem >= 0 && yes_(r[c.solem]),
+      zh: zh,
+      lang: zh && c.zhFirst >= 0 && yes_(r[c.zhFirst]) ? 'zh' : 'en',
+    };
   }
   return null;
 }
@@ -233,8 +269,9 @@ function describe_(p) {
 /** Counts replies and dishes for the restaurant. */
 function refreshSummary() {
   const ss = SpreadsheetApp.getActive();
-  const guests = ss.getSheetByName(GUESTS).getDataRange().getValues().slice(1).filter(r => r[1]);
-  const invited = guests.reduce((n, r) => n + (String(r[3]).trim() ? 2 : 1), 0);
+  const grows = ss.getSheetByName(GUESTS).getDataRange().getValues();
+  const gc = guestCols_(grows[0]);
+  const invited = grows.slice(1).reduce((n, r) => n + guestsIn_(r, gc).length, 0);
   const resp = ss.getSheetByName(RESPONSES).getDataRange().getValues().slice(1);
   const yes = resp.filter(r => r[2] === 'Yes');
   const out = [
