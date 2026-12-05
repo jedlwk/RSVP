@@ -20,7 +20,7 @@ const NOTES = 'Notes';
 // Guests columns. The code finds each one by its header, so the order can change.
 // A name can hold English and Chinese, like "Mum / 老妈". The invite shows the Chinese part in Chinese.
 const GUEST_HEADERS = ['Token', 'Guest 1', 'Gender 1 (F/M)', 'Guest 2', 'Gender 2 (F/M)', 'Guest 3', 'Gender 3 (F/M)',
-  'Solemnisation (Y/N)', 'Chinese option (Y/N)', 'Start in Chinese (Y/N)', 'Family (Y/N)', 'Link'];
+  'Solemnisation (Y/N)', 'Chinese option (Y/N)', 'Start in Chinese (Y/N)', 'Family (Jed / Kah Ming)', 'Link'];
 
 /** Adds a menu to the sheet. */
 function onOpen() {
@@ -42,9 +42,10 @@ function setup() {
   };
   const guests = make(GUESTS, GUEST_HEADERS);
   // an older Guests tab gets any missing columns added at the end
-  const have = guests.getRange(1, 1, 1, Math.max(guests.getLastColumn(), 1)).getValues()[0].map(h => String(h).trim().toLowerCase());
+  const key = h => String(h).toLowerCase().split('(')[0].trim();
+  const have = guests.getRange(1, 1, 1, Math.max(guests.getLastColumn(), 1)).getValues()[0].map(key);
   GUEST_HEADERS.forEach(h => {
-    if (have.indexOf(h.toLowerCase()) < 0) { have.push(h.toLowerCase()); guests.getRange(1, have.length).setValue(h).setFontWeight('bold'); }
+    if (have.indexOf(key(h)) < 0) { have.push(key(h)); guests.getRange(1, have.length).setValue(h).setFontWeight('bold'); }
   });
   make(RESPONSES, ['Token', 'Guest', 'Attending', 'Starter', 'Pasta', 'Main', 'Dessert', 'Message', 'First reply', 'Last updated', 'Times changed', 'Email']);
   make(HISTORY, ['When', 'Token', 'Invite', 'Change']);
@@ -64,6 +65,8 @@ function guestCols_(header) {
   };
 }
 const yes_ = v => /^y/i.test(String(v || '').trim());
+// Family can say whose family it is, like "Jed" or "Kah Ming". Anything except blank or N counts.
+const family_ = v => { const t = String(v || '').trim(); return !!t && !/^no?$/i.test(t); };
 function guestsIn_(r, c) {
   return c.guests.map(g => ({
     name: String(r[g.name] || '').trim(),
@@ -117,7 +120,7 @@ function findInvite_(token) {
     return {
       guests: guestsIn_(r, c),
       solem: c.solem >= 0 && yes_(r[c.solem]),
-      family: zh || (c.family >= 0 && yes_(r[c.family])),
+      family: zh || (c.family >= 0 && family_(r[c.family])),
       zh: zh,
       lang: zh && c.zhFirst >= 0 && yes_(r[c.zhFirst]) ? 'zh' : 'en',
     };

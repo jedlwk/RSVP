@@ -55,7 +55,7 @@ Family invites can switch between English and Chinese with the EN | 中文 butto
 
 Dish names stay in English in the Responses tab, so the restaurant counts don't change.
 
-Set "Family (Y/N)" to Y on family rows. Their solemnisation page says you want your family there with you, in place of the line for friends. Rows with the Chinese option count as family anyway.
+Write "Jed" or "Kah Ming" in the Family column on family rows, so both families stay separate in one list. Their solemnisation page says you want your family there with you, in place of the line for friends. Leave it blank for friends. Rows with the Chinese option count as family anyway.
 
 ## What guests see
 
