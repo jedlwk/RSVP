@@ -572,16 +572,26 @@ body.solem .env-card{padding-top:8%}
 @media (min-width:900px){#lang{top:20px;left:20px}}
 /* Chinese: no fake italics on Chinese characters, and less letter spacing on small capitals */
 html[lang^=zh]{font-synthesis:none}
-html[lang^=zh] .label,html[lang^=zh] .env-hint,html[lang^=zh] .down span,html[lang^=zh] .when,html[lang^=zh] .love,html[lang^=zh] .pcap span,html[lang^=zh] .dateline span,html[lang^=zh] .count span,html[lang^=zh] .prog span,html[lang^=zh] .solem-tag,html[lang^=zh] .pill,html[lang^=zh] .tag,html[lang^=zh] .toplink{letter-spacing:.12em}
 html[lang^=zh] .env-card .n,html[lang^=zh] .env-head div,html[lang^=zh] .confirm h3{word-break:keep-all;overflow-wrap:break-word}
-html[lang^=zh] .dear{font-size:calc(var(--t-lead) - 3px)}
+/* ---------- Chinese typesetting ---------- */
+/* whole sentences use the Chinese serif, English words included, so sizes and spacing match;
+   the names and big numbers keep the italic Cormorant */
+html[lang^=zh]{--serif:"Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; --t-small:15px; --t-body:17px; --t-lead:20px; --t-title:26px}
+@media (min-width:900px){html[lang^=zh]{--t-small:19px; --t-body:21px; --t-lead:26px; --t-title:33px}}
+html[lang^=zh] :is(.names, .names .n, .sign, .latin, .bigdate .d, .dateline b, .count b, .seal){font-family:"Cormorant Garamond", Georgia, serif}
+/* punctuation: half-width where two marks meet, and tighter in names and headings */
+html[lang^=zh] body{font-feature-settings:"chws"; text-spacing-trim:normal}
+html[lang^=zh] :is(#notes .muted, h2, h3, .menu-head, #envName, .env-card .n, .confirm h3, .yay, .label, .pill, .tag, .env-hint, .env-head small, .where, .down span, .when, .love, .pcap span, .solem-tag, .toplink, .btn, .opts span, .hint){font-feature-settings:"palt"}
+html[lang^=zh] p, html[lang^=zh] .lead, html[lang^=zh] .dear{line-height:1.75}
+html[lang^=zh] h2:not(.latin){line-height:1.25}
+/* small capitals: Chinese needs far less tracking than English capitals */
+html[lang^=zh] :is(.label, .env-hint, .down span, .when, .love, .pcap span, .dateline span, .bigdate .r span, .count span, .prog span, .solem-tag, .pill, .tag, .toplink, .env-head small, .where, .year, .cheer small, .hint, .btn){letter-spacing:.08em}
+html[lang^=zh] .dear{font-size:var(--t-lead)}
 /* numbers sit on the line next to Chinese characters, not dipping like old-style figures */
 html[lang^=zh] body{font-variant-numeric:lining-nums}
 /* the script font has no Chinese, so the cheer uses the serif */
 html[lang^=zh] .yay{font:500 clamp(54px,15vw,86px)/1.1 var(--serif);letter-spacing:.04em}
 html[lang^=zh] .prog b{white-space:nowrap;font-size:28px;font-weight:400}
-html[lang^=zh] .env-head small,html[lang^=zh] .where,html[lang^=zh] .year{letter-spacing:.14em}
-html[lang^=zh] .cheer small{letter-spacing:.12em}
 /* Chinese has no italics, so mostly-Chinese lines stand upright and their numbers match; the names stay in italic */
 html[lang^=zh] :is(h2:not(.sign), .dear, .bigdate .r b, .pcap p, .bye, .confirm h3, .guest h3, .menu-head, .who-top b, .cheer p, #envName, .env-card .n, .note-form textarea){font-style:normal}
 @media (min-width:900px){html[lang^=zh] h2:not(.sign){font-size:52px}}
@@ -709,7 +719,7 @@ html[lang^=zh] .env-card .n{font-size:clamp(24px,7vw,40px)}
     <div class="in two">
       <div class="side reveal">
         <div data-zh="地点" class="label">Where</div>
-        <h2>Altro Zafferano</h2>
+        <h2 class="latin">Altro Zafferano</h2>
         <p data-zh="俯瞰城市景色的意大利餐厅！">Italian dining with views over the city!</p>
         <p class="muted" style="font-size:var(--t-small)" data-zh="Ocean Financial Centre 43楼<br>新加坡 10 Collyer Quay">Level 43, Ocean Financial Centre<br>10 Collyer Quay, Singapore</p>
         <div class="row"><a class="btn" id="mapVenue" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Altro%20Zafferano%2C%20Ocean%20Financial%20Centre%2C%20Singapore" data-zh="在 Google 地图打开">Open in Google Maps</a></div>
@@ -718,7 +728,7 @@ html[lang^=zh] .env-card .n{font-size:clamp(24px,7vw,40px)}
         <iframe class="map" id="map" title="Map of Altro Zafferano at Ocean Financial Centre" loading="lazy" referrerpolicy="no-referrer"></iframe>
         <div class="ways">
           <div class="card"><div class="ic" title="MRT"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M8 17l-1 3h10l-1-3"/><circle cx="9.5" cy="13.5" r=".9"/><circle cx="14.5" cy="13.5" r=".9"/><path d="M10 6h4"/></svg></div><div><span data-zh="乘地铁" class="label">By MRT</span><p data-zh="莱佛士坊地铁站（NS26 / EW14）直通 Ocean Financial Centre，乘电梯到43楼。">Raffles Place (NS26 / EW14) links straight into Ocean Financial Centre. Take the lift to Level 43.</p></div></div>
-          <div class="card"><div class="ic" title="Parking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.5L6 8h12l2 4.5V16z"/><path d="M4 16v2h3v-2M17 16v2h3v-2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/><path d="M6.8 11h10.4"/></svg></div><div><span data-zh="开车" class="label">By car</span><p><span data-zh="可停在 Republic Plaza（9 Raffles Place），步行约3分钟。">Park at Republic Plaza, 9 Raffles Place. It's about 3 minutes' walk.</span> <a id="mapPark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Republic%20Plaza%2C%209%20Raffles%20Place%2C%20Singapore" data-zh="地图">Map</a></p></div></div>
+          <div class="card"><div class="ic" title="Parking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.5L6 8h12l2 4.5V16z"/><path d="M4 16v2h3v-2M17 16v2h3v-2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/><path d="M6.8 11h10.4"/></svg></div><div><span data-zh="开车" class="label">By car</span><p><span data-zh="可停在 9 Raffles Place 的 Republic Plaza，步行约3分钟。">Park at Republic Plaza, 9 Raffles Place. It's about 3 minutes' walk.</span> <a id="mapPark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Republic%20Plaza%2C%209%20Raffles%20Place%2C%20Singapore" data-zh="地图">Map</a></p></div></div>
         </div>
       </div>
     </div>
